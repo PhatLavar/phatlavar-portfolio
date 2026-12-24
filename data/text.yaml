@@ -1,0 +1,69 @@
+# The words on each page. Change anything between the quotes, then save.
+# Project, journey and writing text lives with each entry in content/.
+
+menu:
+  projects: "Projects"
+  journey: "Journey"
+  writing: "Writing" # appears after your first post
+  resume: "Resume"
+  open: "Menu" # phone only
+  night: "Night"
+  day: "Day"
+
+home:
+  # Your name and intro come from site.yaml
+  projectsButton: "See my projects"
+  journeyButton: "My journey"
+  flipBack: "Flip back" # on the back of each card
+  projectsTitle: "Things I built"
+  projectsLink: "See all projects"
+  storyButton: "Read the story" # on the big pinned project, here and on Projects
+  factsTitle: "At a glance"
+  factsLink: "See the whole journey"
+  facts: # also shown at the top of Journey
+    - title: "Computer Science"
+      text: "4th year at HCMUT, Ho Chi Minh City"
+    - title: "AI Developer Intern"
+      text: "FPT Software, June to September 2026"
+    - title: "Learning next"
+      text: "AI agents and games"
+  writingTitle: "Latest writing" # appears after your first post
+
+projects:
+  title: "Projects"
+  intro: "Things I have built, and what I learned from them."
+
+project:
+  back: "All projects"
+  role: "My role"
+  when: "When"
+  tags: "Made with"
+  github: "View the code"
+  demo: "Try it"
+  report: "Read the report"
+  contents: "On this page"
+  next: "Next project"
+
+journey:
+  title: "Journey"
+  intro: "Work, study, big days and a lot of cards, all in one place."
+  skillsTitle: "Works with"
+  all: "All" # the filter that shows everything
+
+moment:
+  back: "Back to the journey"
+  newer: "Newer"
+  older: "Older"
+
+writing:
+  title: "Writing"
+  intro: "Notes on what I am learning."
+  back: "All writing"
+
+notFound:
+  title: "This card is missing"
+  text: "The page you wanted isn't in the binder. It may have moved."
+  button: "Back to Home"
+
+footer:
+  title: "Say hello"

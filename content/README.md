@@ -20,7 +20,8 @@ content/
         └── images/
 
 data/
-├── site.yaml                       name, tagline, links
+├── site.yaml                       name, intro, links
+├── text.yaml                       headings, buttons and short text on every page
 └── skills.yaml                     technologies, in groups
 ```
 
@@ -38,6 +39,26 @@ The resume will be a single file at `public/files/resume.pdf`. Replace it to upd
 2. Rename it using lowercase letters, numbers and hyphens, such as `my-new-app`.
 3. Put your images in its `images/` folder.
 4. Fill in `index.mdx`. When it's ready to go public, change `draft: true` to `draft: false`.
+
+## Change the words on a page
+
+| To change | Edit |
+|---|---|
+| Your name, intro or contact links | `data/site.yaml` |
+| Headings, buttons, short page intros or quick facts | `data/text.yaml` |
+| Anything about one project, moment or post | That entry's `index.mdx` |
+
+## Choose the images on cards
+
+Every card image is one you add. Only the sky (sun, moon and clouds) is drawn by code.
+
+| Card | Image | Words |
+|---|---|---|
+| Hand of cards on Home | First photo of each journey entry with `featured: true`, newest five | Front: `title`. Back: `place` (or `category` if there is none) and `description` |
+| Journey card | First photo of the entry | `title` and `category` |
+| Project card | The project's `cover` | `title`, `description`, `category`, `date` and `tags` |
+
+Keep a journey `description` under about 90 characters so it fits on the back of a card.
 
 ## Connect an image
 
