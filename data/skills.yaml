@@ -1,0 +1,13 @@
+# Technologies, in groups. Taken from the GitHub profile README. No skill percentages.
+- group: Languages
+  items: [Python, C++, TypeScript, JavaScript, HTML, CSS]
+- group: Front-end
+  items: [React, Vite, Tailwind]
+- group: Back-end
+  items: [FastAPI, Node.js]
+- group: Databases
+  items: [PostgreSQL, MongoDB, Microsoft SQL Server]
+- group: AI agents and automation
+  items: [Microsoft Copilot Studio, Power Automate]
+- group: Tools
+  items: [Git, GitHub, VS Code]

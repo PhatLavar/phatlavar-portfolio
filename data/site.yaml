@@ -1,0 +1,10 @@
+# Details used across the whole site.
+name: Nguyen Tan Phat
+nickname: PhatLavar
+tagline: Web · AI · Games
+intro: "[Mock] One or two friendly sentences about who you are."
+links:
+  - label: GitHub
+    url: https://github.com/PhatLavar
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/phatlavar

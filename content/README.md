@@ -1,0 +1,126 @@
+# How to add content
+
+Every entry is **one folder**. Its text and its images live together, so they stay connected.
+
+```text
+content/
+├── _templates/                     copy from here, never published
+├── projects/
+│   └── chord-practice-system/      folder name = web address
+│       ├── index.mdx               the text and its settings
+│       └── images/
+│           └── cover.webp
+├── journey/
+│   └── 2026-06-internship/         start with year-month to keep folders in order
+│       ├── index.mdx
+│       └── images/
+└── writing/
+    └── my-first-post/
+        ├── index.mdx
+        └── images/
+
+data/
+├── site.yaml                       name, tagline, links
+└── skills.yaml                     technologies, in groups
+```
+
+| Folder | Where it appears |
+|---|---|
+| `content/projects/` | Projects list, and a page at `/projects/<folder-name>` |
+| `content/journey/` | One card on the Journey timeline |
+| `content/writing/` | Writing list, and a page at `/writing/<folder-name>` |
+
+The resume will be a single file at `public/files/resume.pdf`. Replace it to update it.
+
+## Add an entry in 4 steps
+
+1. Copy the matching folder from `content/_templates/` into `projects`, `journey` or `writing`.
+2. Rename it using lowercase letters, numbers and hyphens, such as `my-new-app`.
+3. Put your images in its `images/` folder.
+4. Fill in `index.mdx`. When it's ready to go public, change `draft: true` to `draft: false`.
+
+## Connect an image
+
+Paths start with `./images/` because the images sit next to the text.
+
+As the cover or a photo, in the settings at the top of the file:
+
+```yaml
+cover:
+  src: ./images/cover.webp
+  alt: Charizard card in a clear case on a desk
+```
+
+Anywhere inside the text:
+
+```md
+![Charizard card in a clear case on a desk](./images/card.webp)
+```
+
+`alt` describes the image for people who can't see it. Every image needs one.
+
+## Settings
+
+Write dates as `"YYYY-MM-DD"`, with the quotes. If you don't know the day, use `01`.
+Delete any optional setting you don't need.
+
+### All entries
+
+| Setting | Required | Meaning |
+|---|---|---|
+| `title` | yes | Name shown on the card and page |
+| `description` | yes | One short sentence for cards and link previews |
+| `date` | yes | Start date, or publish date for writing. Newest comes first |
+| `draft` | yes | `true` keeps it off the live site |
+
+### Projects
+
+| Setting | Required | Meaning |
+|---|---|---|
+| `category` | yes | `software`, `ai-ml`, `research` or `game` |
+| `role` | yes | What you did |
+| `tags` | yes | A few technologies or topics |
+| `cover` | yes | Main image, with `src` and `alt` |
+| `endDate` | no | Leave out if it's ongoing |
+| `special` | no | `true` puts it first with a larger card. Use it on one project only |
+| `featured` | no | `true` also shows it on Home |
+| `links` | no | Any of `github`, `demo` and `report` |
+
+### Journey
+
+| Setting | Required | Meaning |
+|---|---|---|
+| `category` | yes | `career`, `learning`, `milestone` or `collecting` |
+| `photos` | yes | One or more square photos, each with `src` and `alt`. The first is the main one |
+| `place` | no | Company, school or location |
+| `endDate` | no | For something that lasted a while |
+| `featured` | no | `true` also shows it on Home |
+
+The text can be one line or a full story.
+
+### Writing
+
+| Setting | Required | Meaning |
+|---|---|---|
+| `type` | yes | `learning-note`, `article` or `tutorial` |
+| `topics` | yes | A few subjects |
+| `cover` | no | Main image, with `src` and `alt` |
+
+## Image tips
+
+- **Journey photos:** square (1:1), about 1600 × 1600 pixels.
+- **Covers for projects and writing:** wide (16:9), about 1600 × 900 pixels.
+- Use `.webp` or `.jpg`, ideally under 500 KB each.
+
+## Before you push
+
+- **`draft: true` is not private.** It only hides an entry from the website. While the GitHub repo
+  is public, anyone can still see the files there.
+- Phone photos can contain your location. Remove it first. In Windows: right-click the photo →
+  Properties → Details → Remove Properties and Personal Information.
+- Cover ID numbers, birth dates and addresses on certificates and score reports.
+
+## Writing tips
+
+- In the text, `<` and `{` are special in MDX. Write `\<` and `\{` to show them as normal characters.
+- If a setting contains a colon followed by a space, put the whole value in quotes.
