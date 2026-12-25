@@ -1,0 +1,72 @@
+---
+import Hand from '../components/Hand.astro';
+import PinnedProject from '../components/PinnedProject.astro';
+import PostRow from '../components/PostRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Sky from '../components/Sky.astro';
+import Base from '../layouts/Base.astro';
+import { site, text } from '../lib/data';
+import { getMoments, getPosts, getProjects, url } from '../lib/entries';
+
+const words = text.home;
+const projects = await getProjects();
+const pinned = projects.find((project) => project.data.special);
+const featured = projects.filter((project) => project.data.featured && project !== pinned).slice(0, 2);
+const moments = (await getMoments()).filter((moment) => moment.data.featured).slice(0, 5);
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base description={site.intro} sky="on-home">
+  <div class="hero">
+    <Sky highCloud />
+    <div class="wide home-intro">
+      <div class="stack intro">
+        <h1>{site.name}</h1>
+        <div class="stack">
+          <p class="lead">{site.intro}</p>
+          <p class="muted">{site.tagline}</p>
+        </div>
+        <div class="row">
+          <a class="button" href={url('/projects/')}>{words.projectsButton}</a>
+          <a class="button outline" href={url('/journey/')}>{words.journeyButton}</a>
+        </div>
+      </div>
+      {moments.length > 0 && <Hand moments={moments} />}
+    </div>
+  </div>
+
+  {
+    (pinned || featured.length > 0) && (
+      <section class="wide section first">
+        <div class="section-title">
+          <h2 class="large">{words.projectsTitle}</h2>
+          <a class="text-link underline" href={url('/projects/')}>{words.projectsLink}</a>
+        </div>
+        {pinned && <PinnedProject project={pinned} />}
+        {featured.length > 0 && <div class="pairs">{featured.map((project) => <ProjectCard project={project} />)}</div>}
+      </section>
+    )
+  }
+
+  <section class="wide section">
+    <div class="section-title">
+      <h2 class="large">{words.factsTitle}</h2>
+      <a class="text-link underline" href={url('/journey/')}>{words.factsLink}</a>
+    </div>
+    <div class="thirds">
+      {words.facts.map((fact) => <div class="fact"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="wide section">
+        <div class="section-title">
+          <h2 class="large">{words.writingTitle}</h2>
+          <a class="text-link underline" href={url('/writing/')}>{words.writingLink}</a>
+        </div>
+        {posts.map((post) => <PostRow post={post} heading="h3" />)}
+      </section>
+    )
+  }
+</Base>

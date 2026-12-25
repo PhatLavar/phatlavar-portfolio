@@ -1,0 +1,22 @@
+---
+import { label } from '../lib/data';
+import { monthYear, url, type Post } from '../lib/entries';
+import Picture from './Picture.astro';
+
+interface Props {
+  post: Post;
+  heading?: 'h2' | 'h3';
+}
+const { post, heading: Heading = 'h2' } = Astro.props;
+const { title, description, type, date, topics, cover, draft } = post.data;
+---
+
+<a class:list={['post-row', !cover && 'no-cover']} href={url(`/writing/${post.id}/`)}>
+  {cover && <Picture image={cover} shape="wide" sizes="220px" decorative />}
+  <div>
+    {draft && <span class="draft">{label('draft')}</span>}
+    <Heading class="title">{title}</Heading>
+    <p>{description}</p>
+    <p class="muted">{label(type)}, {monthYear(date)} · {topics.join(' · ')}</p>
+  </div>
+</a>

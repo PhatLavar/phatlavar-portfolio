@@ -1,0 +1,23 @@
+---
+// Images written inside an entry's text: ![description](./images/x.webp "Optional caption")
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata | string;
+  alt: string;
+  title?: string;
+}
+const { src, alt, title } = Astro.props;
+const largest = typeof src === 'string' ? 0 : Math.min(src.width, 1600);
+const widths = [480, 800, 1200].filter((width) => width < largest).concat(largest);
+---
+
+{
+  typeof src === 'string' ? (
+    <img src={src} alt={alt} loading="lazy" />
+  ) : (
+    <Image src={src} alt={alt} width={largest} widths={widths} sizes="(max-width: 760px) 100vw, 680px" />
+  )
+}
+{title && <span class="caption">{title}</span>}

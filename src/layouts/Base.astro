@@ -1,0 +1,115 @@
+---
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/colours.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/cards.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { hasResume, site, text } from '../lib/data';
+import { getPosts, url } from '../lib/entries';
+
+interface Props {
+  title?: string;
+  description: string;
+  /** The entry's main image, used when a link to the page is shared. */
+  image?: ImageMetadata;
+  section?: 'projects' | 'journey' | 'writing';
+  /** Which sky layout to use. */
+  sky?: 'on-home' | 'on-journey' | 'on-moment';
+  hideFromSearch?: boolean;
+}
+const { title, description, image, section, sky, hideFromSearch = false } = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const preview = image
+  ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src
+  : url('/social.png');
+const address = new URL(Astro.url.pathname, Astro.site);
+
+const menu = [
+  { name: text.menu.projects, href: url('/projects/'), current: section === 'projects' },
+  { name: text.menu.journey, href: url('/journey/'), current: section === 'journey' },
+  ...((await getPosts()).length ? [{ name: text.menu.writing, href: url('/writing/'), current: section === 'writing' }] : []),
+  ...(hasResume ? [{ name: text.menu.resume, href: url('/files/resume.pdf'), current: false }] : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {hideFromSearch ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL(preview, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={url('/icon.svg')} />
+    <script is:inline>
+      // Runs before the page is drawn, so night mode never flashes white.
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const night = saved ? saved === 'night' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.add('js');
+        document.documentElement.dataset.theme = night ? 'night' : 'day';
+      })();
+    </script>
+  </head>
+  <body class={sky}>
+    <a class="button skip" href="#content">{text.screenReader.skip}</a>
+    <header class="wide top">
+      <a class="name" href={url('/')}>{site.name}</a>
+      <nav aria-label={text.screenReader.menu}>
+        {menu.map((item) => <a class="underline" href={item.href} aria-current={item.current ? 'true' : undefined}>{item.name}</a>)}
+      </nav>
+      <button type="button" class="button outline small theme">
+        <span class="to-night">{text.menu.night}</span><span class="to-day">{text.menu.day}</span>
+      </button>
+      <details class="menu">
+        <summary class="button small">{text.menu.open}</summary>
+        <nav aria-label={text.screenReader.menu}>
+          {menu.map((item) => <a class="underline" href={item.href} aria-current={item.current ? 'true' : undefined}>{item.name}</a>)}
+        </nav>
+      </details>
+    </header>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wide">
+        <h2 class="large">{text.footer.title}</h2>
+        <div class="row">
+          {site.links.map((link, order) => <a class:list={['button', order > 0 && 'outline']} href={link.url} rel="me">{link.label}</a>)}
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.querySelector('.theme')?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'night' ? 'day' : 'night';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('theme', theme); } catch {}
+      });
+
+      const menu = document.querySelector<HTMLDetailsElement>('.menu');
+      const closeMenu = () => menu?.removeAttribute('open');
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !menu?.open) return;
+        closeMenu();
+        menu.querySelector('summary')?.focus();
+      });
+      document.addEventListener('click', (event) => {
+        if (!menu?.contains(event.target as Node)) closeMenu();
+      });
+    </script>
+  </body>
+</html>

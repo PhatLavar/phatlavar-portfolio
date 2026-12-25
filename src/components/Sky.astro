@@ -1,0 +1,14 @@
+---
+interface Props {
+  highCloud?: boolean;
+}
+const { highCloud = false } = Astro.props;
+const clouds = [...(highCloud ? ['high'] : []), 'left', 'right'];
+const shape = 'M30 80a26 26 0 0 1 4-52 40 40 0 0 1 74-8 30 30 0 0 1 46 20 21 21 0 0 1 0 40z';
+---
+
+<div class="sky" aria-hidden="true">
+  <svg class="sun" viewBox="0 0 128 128"><circle cx="64" cy="64" r="60"></circle></svg>
+  <svg class="moon" viewBox="0 0 128 128"><path d="M84 8a60 60 0 1 0 36 82A50 50 0 0 1 84 8z"></path></svg>
+  {clouds.map((place) => <svg class:list={['cloud', place]} viewBox="0 0 180 84"><path d={shape} /></svg>)}
+</div>

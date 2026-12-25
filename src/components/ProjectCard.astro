@@ -1,0 +1,22 @@
+---
+import { label } from '../lib/data';
+import { url, year, type Project } from '../lib/entries';
+import Picture from './Picture.astro';
+
+interface Props {
+  project: Project;
+  heading?: 'h2' | 'h3';
+}
+const { project, heading: Heading = 'h3' } = Astro.props;
+const { title, description, category, date, tags, cover, draft } = project.data;
+---
+
+<a class="project-card" href={url(`/projects/${project.id}/`)}>
+  <span class="picture shine">
+    <Picture image={cover} shape="wide" sizes="(max-width: 760px) 100vw, 560px" decorative />
+    {draft && <span class="draft">{label('draft')}</span>}
+  </span>
+  <Heading class="title">{title}</Heading>
+  <p>{description}</p>
+  <p class="muted">{label(category)}, {year(date)} · {tags.join(' · ')}</p>
+</a>

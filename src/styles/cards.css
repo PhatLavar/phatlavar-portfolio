@@ -1,0 +1,165 @@
+/* Moment cards, project cards and their motion. */
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.face img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+.face b { margin: auto 4px; font: 600 15px/1.25 var(--text-font); }
+.clamp { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.face .draft, .picture .draft { position: absolute; left: 16px; top: 16px; z-index: 1; }
+
+/* A light that crosses the card on hover. */
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgb(255 255 255 / 0.72) 46%,
+    rgb(255 216 77 / 0.42) 51%,
+    rgb(124 196 248 / 0.45) 56%,
+    transparent 68%
+  );
+  translate: 100% 0;
+}
+:is(.hand-card, .moment-card, .project-card):hover .shine::after { animation: shine 0.8s ease-out; }
+@keyframes shine { from { opacity: 1; translate: 100% 0; } to { opacity: 1; translate: -100% 0; } }
+
+/* The hand of cards on Home. --place counts from the middle card. */
+.hand { --size: min(218px, 17vw); --spread: 0.41; position: relative; height: 440px; perspective: 1100px; }
+.hand-card {
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  width: var(--size);
+  margin-left: calc(var(--size) / -2);
+  aspect-ratio: 1 / 1.2;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(calc(var(--place) * var(--size) * var(--spread)), calc(var(--place) * var(--place) * 9px))
+    rotate(calc(var(--place) * 7deg));
+  animation: deal 0.75s var(--ease-card) calc(0.1s + var(--order) * 0.08s) backwards;
+}
+@keyframes deal { from { opacity: 0; transform: translate(0, 320px); } }
+.hand-card:is(:hover, :focus-visible) { z-index: 4; }
+.hand-card[aria-pressed='true'] { z-index: 5; }
+.turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.32s var(--ease); }
+.hand-card .face { backface-visibility: hidden; }
+.hand-card:is(:hover, :focus-visible) .turn { transform: translateY(-22px) scale(1.05); }
+.hand-card[aria-pressed='true'] .turn {
+  transition-duration: 0.6s;
+  transform: translateY(-22px) rotate(calc(var(--place) * -7deg)) rotateY(180deg) scale(1.12);
+}
+.face.back {
+  gap: 10px;
+  padding: 20px;
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+  transform: rotateY(180deg);
+}
+.back strong { font: 800 22px/1.1 var(--title-font); }
+.back span { font-size: 15px; line-height: 1.5; }
+.back i { margin-top: auto; font-size: 14px; font-style: normal; font-weight: 600; }
+
+/* Cards on the Journey timeline */
+.moment-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.28;
+  text-decoration: none;
+  animation: deal-left 0.5s var(--ease-card) calc(var(--order) * 45ms) backwards;
+}
+.dealt-right .moment-card { animation-name: deal-right; }
+@keyframes deal-left { from { opacity: 0; translate: 0 60px; rotate: -5deg; } }
+@keyframes deal-right { from { opacity: 0; translate: 0 60px; rotate: 5deg; } }
+.moment-card .turn { inset: 0; }
+.moment-card:is(:hover, :focus-visible) .turn { transform: scale(1.03); }
+.moment-card b { margin: auto 4px 0; }
+.moment-card small { margin: 2px 4px auto; color: var(--muted); font-size: 14px; }
+
+/* Project cards */
+.project-card { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
+.picture { position: relative; display: block; overflow: hidden; border-radius: 20px; }
+.picture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-card .title { margin-top: 6px; font-size: 30px; transition: color 0.15s; }
+.project-card:hover .title { color: var(--action); }
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; margin-top: 44px; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 32px; margin-top: 44px; }
+.projects .title { font-size: 26px; }
+
+.pinned {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 48px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--band);
+  color: #fff;
+  transition: background-color 0.5s;
+}
+.pinned p { color: #d9ecff; }
+.pinned .details { font-size: 15px; }
+.pinned .button { border-color: #fff; background: #fff; color: var(--band-ink); }
+.pinned .button:hover { border-color: var(--sun); background: var(--sun); color: #0b2540; }
+.pinned :focus-visible { outline-color: var(--sun); }
+.cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; }
+.cover.main { margin-top: -20px; position: relative; }
+
+/* Photos on a moment's own page */
+.pile { position: relative; }
+.pile.two { padding: 0 14% 60px 0; }
+.pile .photo {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  rotate: -3deg;
+  animation: drop 0.7s var(--ease-card) backwards;
+}
+.pile .photo + .photo { position: absolute; right: 0; bottom: 0; width: 46%; rotate: 6deg; animation-delay: 0.12s; }
+.photo img, .more-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.photo img { border-radius: 12px; }
+@keyframes drop { from { opacity: 0; translate: 0 120px; rotate: 0deg; } }
+
+@media (max-width: 1000px) {
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pinned { gap: 32px; padding: 32px; }
+}
+
+@media (max-width: 760px) {
+  .hand { --size: min(140px, 36vw); --spread: 0.35; height: 264px; }
+  .hand-card { top: 44px; }
+  .hand .face { padding: 7px; border-radius: 12px; }
+  .hand .face b { font-size: 13px; }
+  .hand .face.back { gap: 6px; padding: 13px; }
+  .back strong { font-size: 17px; }
+  .back span, .back i { font-size: 13px; line-height: 1.35; }
+  .pinned, .pairs, .projects { grid-template-columns: minmax(0, 1fr); }
+  .pinned { gap: 28px; padding: 28px 20px; border-radius: 22px; }
+  .moment-card { aspect-ratio: 1 / 1.42; }
+  .moment-card b { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand-card:is(:hover, :focus-visible) .turn, .moment-card:is(:hover, :focus-visible) .turn { transform: none; }
+  .hand-card[aria-pressed='true'] .turn { transform: rotateY(180deg); }
+}

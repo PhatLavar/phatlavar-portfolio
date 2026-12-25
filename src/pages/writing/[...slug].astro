@@ -1,0 +1,62 @@
+---
+// The list and every post live in one file, so none of it exists before the first post is published.
+import { render } from 'astro:content';
+import Picture from '../../components/Picture.astro';
+import PostRow from '../../components/PostRow.astro';
+import Sky from '../../components/Sky.astro';
+import StoryImage from '../../components/StoryImage.astro';
+import Base from '../../layouts/Base.astro';
+import { label, text } from '../../lib/data';
+import { getPosts, monthYear, url, type Post } from '../../lib/entries';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  if (posts.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { posts } },
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post } })),
+  ];
+}
+
+interface Props {
+  posts?: Post[];
+  post?: Post;
+}
+const { posts = [], post } = Astro.props;
+const Content = post && (await render(post)).Content;
+const words = text.writing;
+---
+
+{
+  post && Content ? (
+    <Base title={post.data.title} description={post.data.description} image={post.data.cover?.src} section="writing">
+      <div class="hero">
+        <Sky />
+        <div class="wide narrow page-intro">
+          <a class="text-link" href={url('/writing/')}>{words.back}</a>
+          <div class="stack intro">
+            <h1 class="long">{post.data.title}</h1>
+            <p class="lead">{post.data.description}</p>
+            <p class="muted">{label(post.data.type)}, {monthYear(post.data.date)} · {post.data.topics.join(' · ')}</p>
+            {post.data.draft && <span class="draft">{label('draft')}</span>}
+          </div>
+        </div>
+      </div>
+      <article class="wide narrow">
+        {post.data.cover && <div class="cover main"><Picture image={post.data.cover} shape="wide" sizes="(max-width: 760px) 100vw, 680px" first /></div>}
+        <div class="prose page-body"><Content components={{ img: StoryImage }} /></div>
+      </article>
+    </Base>
+  ) : (
+    <Base title={words.title} description={words.intro} section="writing">
+      <div class="hero">
+        <Sky />
+        <div class="wide page-intro stack intro">
+          <h1>{words.title}</h1>
+          <p class="lead">{words.intro}</p>
+        </div>
+      </div>
+      <div class="wide page-body">{posts.map((entry) => <PostRow post={entry} />)}</div>
+    </Base>
+  )
+}

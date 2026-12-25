@@ -46,6 +46,7 @@ The resume will be a single file at `public/files/resume.pdf`. Replace it to upd
 |---|---|
 | Your name, intro or contact links | `data/site.yaml` |
 | Headings, buttons, short page intros or quick facts | `data/text.yaml` |
+| Names of categories and post types | `labels` in `data/text.yaml` |
 | Anything about one project, moment or post | That entry's `index.mdx` |
 
 ## Choose the images on cards
@@ -59,6 +60,17 @@ Every card image is one you add. Only the sky (sun, moon and clouds) is drawn by
 | Project card | The project's `cover` | `title`, `description`, `category`, `date` and `tags` |
 
 Keep a journey `description` under about 90 characters so it fits on the back of a card.
+
+## See your changes
+
+You need [Node.js 24](https://nodejs.org/en/download). Run `npm install` once, then:
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Opens a preview at `http://localhost:4321/phatlavar-portfolio/`. Drafts show with a yellow label |
+| `npm run check` | Lists anything to fix before publishing, with the file name |
+
+Stop the preview with `Ctrl + C`.
 
 ## Connect an image
 
@@ -80,9 +92,15 @@ Anywhere inside the text:
 
 `alt` describes the image for people who can't see it. Every image needs one.
 
+To show a caption under an image in the text, add it in quotes:
+
+```md
+![Charizard card in a clear case on a desk](./images/card.webp "My first Charizard")
+```
+
 ## Settings
 
-Write dates as `"YYYY-MM-DD"`, with the quotes. If you don't know the day, use `01`.
+Write dates as `"YYYY-MM-DD"`. If you don't know the day, use `01`.
 Delete any optional setting you don't need.
 
 ### All entries

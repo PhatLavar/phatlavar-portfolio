@@ -1,0 +1,42 @@
+---
+import { label, text } from '../lib/data';
+import type { Moment } from '../lib/entries';
+import Picture from './Picture.astro';
+
+interface Props {
+  moments: Moment[];
+}
+const { moments } = Astro.props;
+const middle = (moments.length - 1) / 2;
+---
+
+<div class="hand" role="group" aria-label={text.screenReader.cards}>
+  {
+    moments.map(({ data }, order) => (
+      <button type="button" class="hand-card" aria-pressed="false" style={`--place:${order - middle};--order:${order}`}>
+        <span class="turn">
+          <span class="face shine">
+            <Picture image={data.photos[0]} shape="square" sizes="220px" first decorative />
+            <b><span class="clamp">{data.title}</span></b>
+            {data.draft && <span class="draft">{label('draft')}</span>}
+          </span>
+          <span class="face back">
+            <strong>{data.place ?? label(data.category)}</strong>
+            <span>{data.description}</span>
+            <i aria-hidden="true">{text.home.flipBack}</i>
+          </span>
+        </span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.hand-card');
+  for (const card of cards) {
+    card.addEventListener('click', () => {
+      const open = card.getAttribute('aria-pressed') === 'true';
+      for (const other of cards) other.setAttribute('aria-pressed', String(other === card && !open));
+    });
+  }
+</script>

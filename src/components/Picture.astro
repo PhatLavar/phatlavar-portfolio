@@ -1,0 +1,33 @@
+---
+// One of the owner's images, in several sizes so phones download less.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: { src: ImageMetadata; alt: string };
+  /** How wide it appears, in the same form as the HTML `sizes` attribute. */
+  sizes: string;
+  shape: 'square' | 'wide';
+  /** Load at once. For the main image at the top of a page. */
+  first?: boolean;
+  /** Use when the words beside it already say the same thing. */
+  decorative?: boolean;
+}
+const { image, sizes, shape, first = false, decorative = false } = Astro.props;
+const ratio = shape === 'square' ? 1 : 16 / 9;
+const crop = Math.min(image.src.width, image.src.height * ratio);
+const largest = Math.round(Math.min(crop, 1600));
+const widths = [240, 480, 800, 1200].filter((width) => width < largest).concat(largest);
+---
+
+<Image
+  src={image.src}
+  alt={decorative ? '' : image.alt}
+  width={largest}
+  height={Math.round(largest / ratio)}
+  fit="cover"
+  widths={widths}
+  sizes={sizes}
+  loading={first ? 'eager' : 'lazy'}
+  fetchpriority={first ? 'high' : 'auto'}
+/>

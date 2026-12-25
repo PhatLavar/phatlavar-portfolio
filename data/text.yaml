@@ -28,6 +28,7 @@ home:
     - title: "Learning next"
       text: "AI agents and games"
   writingTitle: "Latest writing" # appears after your first post
+  writingLink: "See all writing"
 
 projects:
   title: "Projects"
@@ -67,3 +68,27 @@ notFound:
 
 footer:
   title: "Say hello"
+
+# Readable names for the short codes used in your entries.
+labels:
+  software: "Software"
+  ai-ml: "AI / ML"
+  research: "Research"
+  game: "Game"
+  career: "Career"
+  learning: "Learning"
+  milestone: "Milestone"
+  collecting: "Collecting"
+  learning-note: "Learning note"
+  article: "Article"
+  tutorial: "Tutorial"
+  draft: "Draft" # local preview only
+  to: "to" # as in "June to September 2026"
+  now: "now" # as in "September 2026 to now"
+
+# Read aloud to people who use a screen reader. "skip" also shows for keyboard users.
+screenReader:
+  skip: "Skip to content"
+  menu: "Main"
+  cards: "Moments from my journey. Choose a card to flip it."
+  filters: "Filter moments"

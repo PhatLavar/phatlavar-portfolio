@@ -1,0 +1,20 @@
+---
+import Sky from '../components/Sky.astro';
+import Base from '../layouts/Base.astro';
+import { text } from '../lib/data';
+import { url } from '../lib/entries';
+
+const words = text.notFound;
+---
+
+<Base title={words.title} description={words.text} hideFromSearch>
+  <div class="hero">
+    <Sky />
+    <div class="wide missing">
+      <div class="empty-card" aria-hidden="true"></div>
+      <h1>{words.title}</h1>
+      <p class="lead">{words.text}</p>
+      <a class="button" href={url('/')}>{words.button}</a>
+    </div>
+  </div>
+</Base>

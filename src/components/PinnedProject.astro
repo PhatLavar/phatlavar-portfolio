@@ -1,0 +1,27 @@
+---
+import { label, text } from '../lib/data';
+import { url, year, type Project } from '../lib/entries';
+import Picture from './Picture.astro';
+
+interface Props {
+  project: Project;
+  heading?: 'h2' | 'h3';
+}
+const { project, heading: Heading = 'h3' } = Astro.props;
+const { title, description, category, date, tags, cover, draft } = project.data;
+---
+
+<div class="pinned">
+  <div class="stack">
+    {draft && <span class="draft">{label('draft')}</span>}
+    <Heading class="large">{title}</Heading>
+    <p>{description}</p>
+    <p class="details">{label(category)}, {year(date)} · {tags.join(' · ')}</p>
+    <a class="button" href={url(`/projects/${project.id}/`)} aria-label={`${text.home.storyButton}: ${title}`}>
+      {text.home.storyButton}
+    </a>
+  </div>
+  <div class="cover">
+    <Picture image={cover} shape="wide" sizes="(max-width: 760px) 100vw, 600px" first />
+  </div>
+</div>
