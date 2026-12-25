@@ -21,7 +21,7 @@ home:
   storyButton: "Read the story" # on the big pinned project, here and on Projects
   factsTitle: "At a glance"
   factsLink: "See the whole journey"
-  facts: # also shown at the top of Journey
+  facts: # also the path at the top of Journey, where the last one is the sun: what comes next
     - title: "Computer Science"
       text: "4th year at HCMUT, Ho Chi Minh City"
     - title: "AI Developer Intern"

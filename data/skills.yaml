@@ -1,6 +1,8 @@
 # Technologies, in groups. Taken from the GitHub profile README. No skill percentages.
+# The first group is the big card on Journey, so put your strongest one first.
 - group: Languages
   items: [Python, C++, TypeScript, JavaScript, HTML, CSS]
+  best: [Python, C++] # shown larger, because I know them best. Any group can have this line.
 - group: Front-end
   items: [React, Vite, Tailwind]
 - group: Back-end

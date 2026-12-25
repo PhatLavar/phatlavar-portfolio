@@ -187,6 +187,8 @@ test('nothing moves with reduced motion', async ({ page }) => {
     await page.goto(path);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   }
+  await page.locator('.theme').click(); // day and night change at once too
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 test('an unknown address leads back Home', async ({ page }) => {

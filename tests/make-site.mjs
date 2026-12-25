@@ -21,7 +21,7 @@ export async function makeSite(name, { projects = 4, moments = 6, posts = 2, res
     name: 'Test Person', nickname: 'Tester', tagline: 'Web · AI · Games', intro: 'I test this site.',
     links: [{ label: 'GitHub', url: 'https://github.com/example' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/example' }],
   }));
-  writeFileSync(`${root}/data/skills.yaml`, stringify([{ group: 'Languages', items: ['Python', 'TypeScript'] }, { group: 'Tools', items: ['Git'] }]));
+  writeFileSync(`${root}/data/skills.yaml`, stringify([{ group: 'Languages', items: ['Python', 'TypeScript'], best: ['Python'] }, { group: 'AI agents and automation', items: ['Microsoft Copilot Studio', 'Power Automate'] }, { group: 'Tools', items: ['Git'], best: ['Git'] }]));
 
   const picture = (width, height, colour) =>
     sharp({ create: { width, height, channels: 3, background: colour } })

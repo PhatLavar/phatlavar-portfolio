@@ -7,6 +7,9 @@ import { getMoments, url, year } from '../../lib/entries';
 import { momentCategories } from '../../lib/schemas.mjs';
 
 const words = text.journey;
+const facts = text.home.facts;
+const [mainSkill, ...otherSkills] = skills;
+const mainRest = mainSkill?.items.filter((item) => !mainSkill.best.includes(item)) ?? [];
 const moments = await getMoments();
 const years = [...new Set(moments.map((moment) => year(moment.data.date)))];
 const categories = momentCategories.filter((category) => moments.some((moment) => moment.data.category === category));
@@ -20,19 +23,45 @@ const categories = momentCategories.filter((category) => moments.some((moment) =
         <h1>{words.title}</h1>
         <p class="lead">{words.intro}</p>
       </div>
-      <div class="thirds">
-        {text.home.facts.map((fact) => <div class="fact"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
-      </div>
+      <ol class="trail" style={`--stops:${facts.length}`}>
+        {facts.map((fact, order) => (
+          <li class="fact" style={`--order:${order}`}>
+            {order < facts.length - 1 && (
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C50 100 50 0 100 0"></path></svg>
+            )}
+            <strong>{fact.title}</strong>
+            <p class="muted">{fact.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 
   <div class="wide">
     {
-      skills.length > 0 && (
+      mainSkill && (
         <section class="skills">
           <h2>{words.skillsTitle}</h2>
-          <div class="thirds">
-            {skills.map((skill) => <div><h3>{skill.group}</h3><p class="muted">{skill.items.join(', ')}</p></div>)}
+          <div class="skill-set">
+            <div class="skill-card">
+              <h3>{mainSkill.group}</h3>
+              {mainSkill.best.length > 0 && (
+                <ul class="best-list">{mainSkill.best.map((item) => <li><strong>{item}</strong></li>)}</ul>
+              )}
+              {mainRest.length > 0 && <ul>{mainRest.map((item) => <li>{item}</li>)}</ul>}
+              <svg class="pin" viewBox="0 0 44 56" aria-hidden="true">
+                <path class="pin-shadow" d="M22 50L38 41"></path>
+                <path class="pin-needle" d="M22 28V50"></path>
+                <path d="M15 7h14l2 13H13z"></path>
+                <rect x="11" y="2" width="22" height="7" rx="3.5"></rect>
+                <rect x="7" y="19" width="30" height="8" rx="4"></rect>
+              </svg>
+            </div>
+            {otherSkills.length > 0 && (
+              <dl class="skill-rows">
+                {otherSkills.map((skill) => <div class:list={{ mixed: skill.best.length > 0 }}><dt>{skill.group}</dt><dd>{skill.items.map((item, i) => <><span>{skill.best.includes(item) ? <strong>{item}</strong> : item}{i < skill.items.length - 1 && ','}</span>{' '}</>)}</dd></div>)}
+              </dl>
+            )}
           </div>
         </section>
       )

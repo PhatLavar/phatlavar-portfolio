@@ -86,7 +86,14 @@ export const dataSchemas = {
     intro: words,
     links: z.array(z.strictObject({ label: words, url: z.url() })).min(1),
   }),
-  skills: z.array(z.strictObject({ group: words, items: z.array(words).min(1) })),
+  skills: z.array(
+    z
+      .strictObject({ group: words, items: z.array(words).min(1), best: z.array(words).default([]) })
+      .refine((skill) => skill.best.every((name) => skill.items.includes(name)), {
+        path: ['best'],
+        error: 'every name must also be in `items`, spelled the same way',
+      }),
+  ),
   text: z.strictObject({
     menu: wordsFor(['projects', 'journey', 'writing', 'resume', 'open', 'night', 'day']),
     home: wordsFor([

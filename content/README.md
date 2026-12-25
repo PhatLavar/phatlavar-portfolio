@@ -46,6 +46,7 @@ The resume will be a single file at `public/files/resume.pdf`. Replace it to upd
 |---|---|
 | Your name, nickname, intro or contact links | `data/site.yaml` |
 | Headings, buttons, short page intros or quick facts | `data/text.yaml` |
+| Your skills, and the ones to highlight (`best`) | `data/skills.yaml` |
 | Names of categories and post types | `labels` in `data/text.yaml` |
 | Anything about one project, moment or post | That entry's `index.mdx` |
 

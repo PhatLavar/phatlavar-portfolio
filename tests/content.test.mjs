@@ -40,6 +40,7 @@ test('two special projects name both', () => { edit(project, 'draft: false', 'dr
 test('[Mock] in a published entry', () => { edit(moment, 'The full story.', '[Mock] story'); fails(moment, '[Mock]'); });
 test('[Mock] in site details', () => { edit('data/site.yaml', 'I test this site.', '"[Mock] I test"'); fails('data/site.yaml', '[Mock]'); });
 test('missing word in text.yaml', () => { edit('data/text.yaml', '  cardLink: "Read more"', '  # gone'); fails('data/text.yaml', 'home.cardLink: is missing'); });
+test('highlighted skill that is not in the list', () => { edit('data/skills.yaml', 'best:\n    - Python', 'best:\n    - Pyton'); fails('data/skills.yaml', 'best: every name must also be in `items`'); });
 test('broken settings', () => { edit(project, 'title: Project 0', 'title: "Project 0'); fails(project, "can't be read"); });
 test('bad folder name', () => { renameSync(`${root}/content/projects/project-0`, `${root}/content/projects/My Project`); fails('My Project', 'folder name'); });
 test('folder without a text file', () => { mkdirSync(`${root}/content/writing/empty`); fails('content/writing/empty/index.mdx', 'missing'); });
