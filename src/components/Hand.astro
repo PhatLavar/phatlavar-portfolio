@@ -1,6 +1,6 @@
 ---
 import { label, text } from '../lib/data';
-import type { Moment } from '../lib/entries';
+import { url, type Moment } from '../lib/entries';
 import Picture from './Picture.astro';
 
 interface Props {
@@ -10,33 +10,42 @@ const { moments } = Astro.props;
 const middle = (moments.length - 1) / 2;
 ---
 
-<div class="hand" role="group" aria-label={text.screenReader.cards}>
+<div class="hand" style={`--gaps:${Math.max(moments.length - 1, 1)}`} role="group" aria-label={text.screenReader.cards}>
   {
-    moments.map(({ data }, order) => (
-      <button type="button" class="hand-card" aria-pressed="false" style={`--place:${order - middle};--order:${order}`}>
-        <span class="turn">
-          <span class="face shine">
+    moments.map(({ id, data }, order) => (
+      <div class="hand-card" style={`--place:${order - middle};--order:${order}`}>
+        <div class="turn">
+          <button type="button" class="face shine" aria-expanded="false" aria-controls={`card-${id}`}>
             <Picture image={data.photos[0]} shape="square" sizes="220px" first decorative />
             <b><span class="clamp">{data.title}</span></b>
             {data.draft && <span class="draft">{label('draft')}</span>}
-          </span>
-          <span class="face back">
+          </button>
+          <div class="face back" id={`card-${id}`} inert>
             <strong>{data.place ?? label(data.category)}</strong>
-            <span>{data.description}</span>
-            <i aria-hidden="true">{text.home.flipBack}</i>
-          </span>
-        </span>
-      </button>
+            <p>{data.description}</p>
+            <a href={url(`/journey/${id}/`)} aria-label={`${text.home.cardLink}: ${data.title}`}>{text.home.cardLink}</a>
+          </div>
+        </div>
+      </div>
     ))
   }
 </div>
 
 <script>
-  const cards = document.querySelectorAll('.hand-card');
+  const cards = [...document.querySelectorAll('.hand-card')];
+
+  function turn(card: Element, open: boolean) {
+    card.classList.toggle('open', open);
+    card.querySelector('button')!.setAttribute('aria-expanded', String(open));
+    card.querySelector('.back')!.toggleAttribute('inert', !open);
+  }
+
+  // A click anywhere on a card turns it over, except on its link. Only one is open at a time.
   for (const card of cards) {
-    card.addEventListener('click', () => {
-      const open = card.getAttribute('aria-pressed') === 'true';
-      for (const other of cards) other.setAttribute('aria-pressed', String(other === card && !open));
+    card.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) return;
+      const open = !card.classList.contains('open');
+      for (const other of cards) turn(other, other === card && open);
     });
   }
 </script>

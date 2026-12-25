@@ -29,3 +29,26 @@
   --line: #2f5680;
   --band: #123a66;
 }
+
+/* Telling the browser these are colours lets it fade them, even inside the sky gradient. */
+@property --page { syntax: '<color>'; inherits: true; initial-value: #f0f8ff; }
+@property --card { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --sky { syntax: '<color>'; inherits: true; initial-value: #bfe3ff; }
+@property --cloud { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --action { syntax: '<color>'; inherits: true; initial-value: #0b5cad; }
+@property --on-action { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #3f5f7d; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #a9cdea; }
+@property --band { syntax: '<color>'; inherits: true; initial-value: #0b3b70; }
+
+/*
+  Day and night. The sky and surfaces fade slowly, in time with the sun and moon.
+  Words change quickly in the middle, so they never blend into the background.
+*/
+:root {
+  --fade: var(--dusk) ease-in-out;
+  --swap: calc(var(--dusk) * 0.2) ease-in-out calc(var(--dusk) * 0.38);
+  transition: --page var(--fade), --card var(--fade), --sky var(--fade), --cloud var(--fade), --line var(--fade),
+    --band var(--fade), --action var(--swap), --on-action var(--swap), --ink var(--swap), --muted var(--swap);
+}

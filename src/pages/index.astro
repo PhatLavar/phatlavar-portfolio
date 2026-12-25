@@ -21,7 +21,10 @@ const posts = (await getPosts()).slice(0, 3);
     <Sky highCloud />
     <div class="wide home-intro">
       <div class="stack intro">
-        <h1>{site.name}</h1>
+        <div>
+          <h1 lang="vi">{site.name}</h1>
+          <p class="alias">{words.alias} {site.nickname}</p>
+        </div>
         <div class="stack">
           <p class="lead">{site.intro}</p>
           <p class="muted">{site.tagline}</p>

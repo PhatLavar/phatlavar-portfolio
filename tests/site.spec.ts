@@ -35,28 +35,65 @@ test('Home shows who, how to explore, and the hand of cards without scrolling', 
   await expect(page.locator('.hand-card')).toHaveCount(5);
 });
 
-test('cards flip with a click and with the keyboard, one at a time', async ({ page }) => {
+test('cards turn over with a click or the keyboard, one at a time, and lead to the story', async ({ page }) => {
   await page.goto('');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(2200);
   const cards = page.locator('.hand-card');
   await cards.last().click();
-  await expect(cards.last()).toHaveAttribute('aria-pressed', 'true');
-  await cards.first().focus();
+  await expect(cards.last()).toHaveClass(/open/);
+  await cards.first().locator('button').focus();
   await page.keyboard.press('Enter');
-  await expect(cards.first()).toHaveAttribute('aria-pressed', 'true');
-  await expect(cards.last()).toHaveAttribute('aria-pressed', 'false');
+  await expect(cards.first().locator('button')).toHaveAttribute('aria-expanded', 'true');
+  await expect(cards.last().locator('button')).toHaveAttribute('aria-expanded', 'false');
+  await page.waitForTimeout(1200);
+  await cards.first().locator('.back p').click(); // a click on the back closes it
+  await expect(cards.first()).not.toHaveClass(/open/);
+  await cards.first().locator('button').focus();
   await page.keyboard.press('Space');
-  await expect(cards.first()).toHaveAttribute('aria-pressed', 'false');
+  await page.keyboard.press('Tab');
+  await expect(cards.first().getByRole('link')).toBeFocused();
+  await page.waitForTimeout(1200);
+  await cards.first().getByRole('link').click();
+  await expect(page).toHaveURL(/journey\/moment-0\/$/);
+});
+
+test('day turns to night smoothly: the sky, page and moon move together', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('');
+  await page.waitForTimeout(2200);
+  const result = await page.evaluate(() => new Promise<{ skies: number; hidden: number }>((resolve) => {
+    const skies = new Set<string>();
+    const start = performance.now();
+    const light = (colour: string) => {
+      const [red, green, blue] = colour.match(/[\d.]+/g)!.map(Number).map((part) => (part / 255) ** 2.2);
+      return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    };
+    let hidden = 0; // how long the words are hard to see, in milliseconds
+    let last = start;
+    document.querySelector<HTMLElement>('.theme')!.click();
+    const tick = (now: number) => {
+      const page = light(getComputedStyle(document.body).backgroundColor);
+      const words = light(getComputedStyle(document.querySelector('h1')!).color);
+      if ((Math.max(page, words) + 0.05) / (Math.min(page, words) + 0.05) < 2) hidden += now - last;
+      last = now;
+      skies.add(getComputedStyle(document.querySelector('.hero')!).backgroundImage);
+      if (now - start < 1900) requestAnimationFrame(tick);
+      else resolve({ skies: skies.size, hidden });
+    };
+    requestAnimationFrame(tick);
+  }));
+  expect(result.skies).toBeGreaterThan(20);
+  expect(result.hidden).toBeLessThan(250);
 });
 
 test('night mode is remembered on the next page', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('');
-  await page.getByRole('button', { name: 'Night' }).click();
+  await page.getByRole('button', { name: 'Switch to night' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
   await page.goto('journey/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
-  await expect(page.getByRole('button', { name: 'Day' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Switch to day' })).toBeVisible();
 });
 
 test('the menu reaches every section and shows the current one', async ({ page }) => {

@@ -1,6 +1,6 @@
 # Details used across the whole site.
-name: Nguyen Tan Phat
-nickname: PhatLavar
+name: Nguyễn Tấn Phát # the big name on Home
+nickname: PhatLavar # shown in the menu, and under your name
 tagline: Web · AI · Games
 intro: "[Mock] I build for the web, teach computers to hear chords, and collect Pokémon cards."
 links:

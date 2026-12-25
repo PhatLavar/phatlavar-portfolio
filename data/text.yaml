@@ -7,14 +7,15 @@ menu:
   writing: "Writing" # appears after your first post
   resume: "Resume"
   open: "Menu" # phone only
-  night: "Night"
-  day: "Day"
+  night: "Switch to night" # read aloud for the moon icon
+  day: "Switch to day" # read aloud for the sun icon
 
 home:
   # Your name and intro come from site.yaml
   projectsButton: "See my projects"
   journeyButton: "My journey"
-  flipBack: "Flip back" # on the back of each card
+  alias: "a.k.a." # before your nickname
+  cardLink: "Read more" # on the back of each card
   projectsTitle: "Things I built"
   projectsLink: "See all projects"
   storyButton: "Read the story" # on the big pinned project, here and on Projects

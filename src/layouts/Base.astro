@@ -24,7 +24,7 @@ interface Props {
 }
 const { title, description, image, section, sky, hideFromSearch = false } = Astro.props;
 
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} (${site.nickname}) | ${site.tagline}`;
 const preview = image
   ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })).src
   : url('/social.png');
@@ -68,11 +68,13 @@ const menu = [
   <body class={sky}>
     <a class="button skip" href="#content">{text.screenReader.skip}</a>
     <header class="wide top">
-      <a class="name" href={url('/')}>{site.name}</a>
+      <a class="name" href={url('/')}>{site.nickname}</a>
       <nav aria-label={text.screenReader.menu}>
         {menu.map((item) => <a class="underline" href={item.href} aria-current={item.current ? 'true' : undefined}>{item.name}</a>)}
       </nav>
-      <button type="button" class="button outline small theme">
+      <button type="button" class="theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         <span class="to-night">{text.menu.night}</span><span class="to-day">{text.menu.day}</span>
       </button>
       <details class="menu">

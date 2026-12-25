@@ -90,7 +90,7 @@ export const dataSchemas = {
   text: z.strictObject({
     menu: wordsFor(['projects', 'journey', 'writing', 'resume', 'open', 'night', 'day']),
     home: wordsFor([
-      'projectsButton', 'journeyButton', 'flipBack', 'projectsTitle', 'projectsLink', 'storyButton',
+      'projectsButton', 'journeyButton', 'alias', 'cardLink', 'projectsTitle', 'projectsLink', 'storyButton',
       'factsTitle', 'factsLink', 'writingTitle', 'writingLink',
     ]).extend({ facts: z.array(z.strictObject({ title: words, text: words })) }),
     projects: wordsFor(['title', 'intro']),
