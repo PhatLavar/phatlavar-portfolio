@@ -28,7 +28,7 @@ data/
 | Folder | Where it appears |
 |---|---|
 | `content/projects/` | Projects list, and a page at `/projects/<folder-name>` |
-| `content/journey/` | One card on the Journey timeline |
+| `content/journey/` | One card on the Journey timeline, and a page at `/journey/<folder-name>` |
 | `content/writing/` | Writing list, and a page at `/writing/<folder-name>` |
 
 The resume will be a single file at `public/files/resume.pdf`. Replace it to update it.
