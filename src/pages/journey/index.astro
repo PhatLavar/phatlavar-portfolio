@@ -12,7 +12,7 @@ const years = [...new Set(moments.map((moment) => year(moment.data.date)))];
 const categories = momentCategories.filter((category) => moments.some((moment) => moment.data.category === category));
 ---
 
-<Base title={words.title} description={words.intro} section="journey" sky="on-journey">
+<Base title={words.title} description={words.intro} section="journey">
   <div class="hero">
     <Sky />
     <div class="wide journey-intro">
@@ -20,8 +20,8 @@ const categories = momentCategories.filter((category) => moments.some((moment) =
         <h1>{words.title}</h1>
         <p class="lead">{words.intro}</p>
       </div>
-      <div class="facts">
-        {text.home.facts.map((fact) => <p><strong>{fact.title}</strong>, {fact.text}</p>)}
+      <div class="thirds">
+        {text.home.facts.map((fact) => <div class="fact"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
       </div>
     </div>
   </div>

@@ -77,13 +77,13 @@ test('day turns to night smoothly: the sky, page and moon move together', async 
       if ((Math.max(page, words) + 0.05) / (Math.min(page, words) + 0.05) < 2) hidden += now - last;
       last = now;
       skies.add(getComputedStyle(document.querySelector('.hero')!).backgroundImage);
-      if (now - start < 1900) requestAnimationFrame(tick);
+      if (now - start < 900) requestAnimationFrame(tick);
       else resolve({ skies: skies.size, hidden });
     };
     requestAnimationFrame(tick);
   }));
-  expect(result.skies).toBeGreaterThan(20);
-  expect(result.hidden).toBeLessThan(250);
+  expect(result.skies).toBeGreaterThan(15);
+  expect(result.hidden).toBeLessThan(150);
 });
 
 test('night mode is remembered on the next page', async ({ page }) => {
@@ -91,6 +91,7 @@ test('night mode is remembered on the next page', async ({ page }) => {
   await page.goto('');
   await page.getByRole('button', { name: 'Switch to night' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+  await expect(page.locator('.theme')).not.toBeFocused(); // no ring left after a click
   await page.goto('journey/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
   await expect(page.getByRole('button', { name: 'Switch to day' })).toBeVisible();
@@ -149,22 +150,26 @@ test('a moment shows every photo, square and not stretched', async ({ page }) =>
   }
 });
 
-test('page titles stay clear of the sun and moon', async ({ page }) => {
+test('words at the top of a page stay clear of the sun and moon', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   const { width, height } = page.viewportSize()!;
-  const widths = { 375: [375, 700], 820: [820, 1000], 1280: [1280, 1920] }[width]!;
-  for (const path of ['projects/', 'projects/project-0/', 'journey/', 'journey/moment-1/', 'writing/post-0/']) for (const size of widths) {
+  const widths = { 375: [375, 480, 700], 820: [820, 880, 1000], 1280: [1100, 1280, 1920] }[width]!;
+  for (const path of ['', 'projects/', 'projects/project-0/', 'journey/', 'journey/moment-1/', 'writing/post-0/']) for (const size of widths) {
     await page.setViewportSize({ width: size, height });
     await page.goto(path);
     const touching = await page.evaluate(() => {
-      const range = document.createRange();
-      const title = document.querySelector('h1')!;
-      title.append(...(title.closest('.hero')!.querySelector('.long, .moment') ? [' with quite a few more words to make it long'] : []));
-      range.selectNodeContents(title);
-      const moon = document.querySelector('.moon')!.getBoundingClientRect();
-      return [...range.getClientRects()].some((line) => line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom);
+      const hero = document.querySelector('.hero')!;
+      const title = hero.querySelector('h1')!;
+      if (hero.querySelector('.long, .moment')) title.append(' with quite a few more words to make it long');
+      const moon = hero.querySelector('.moon')!.getBoundingClientRect();
+      return [...hero.querySelectorAll('h1, p, strong, a')].filter((element) => {
+        if (element.closest('.hand')) return false;
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()].some((line) => line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom);
+      }).map((element) => element.textContent);
     });
-    expect(touching, `${path} at ${size}px`).toBe(false);
+    expect(touching, `${path || 'home'} at ${size}px`).toEqual([]);
   }
 });
 

@@ -42,7 +42,7 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity var(--flip) var(--ease-turn), rotate var(--flip) var(--ease-turn), scale var(--quick);
+  transition: opacity var(--dusk) var(--ease-turn), rotate var(--dusk) var(--ease-turn), scale var(--quick);
 }
 .theme:hover svg { scale: 1.15; }
 [data-theme='night'] .icon-moon, :root:not([data-theme='night']) .icon-sun { opacity: 0; rotate: 90deg; }
@@ -185,16 +185,9 @@
 .neighbours strong { display: block; color: var(--action); font: 800 30px/1.15 var(--title-font); }
 
 /* Journey */
-.journey-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: end;
-  padding-block: 40px 56px;
-}
+.journey-intro { padding-block: 44px 56px; }
 .journey-intro h1 { font-size: clamp(54px, 8vw, 104px); }
-.journey-intro .facts { display: grid; gap: 6px; }
-.on-journey .sun, .on-journey .moon { right: auto; left: 44%; top: 78px; width: 104px; height: 104px; }
+.journey-intro .thirds { margin-top: 48px; }
 .filters { display: none; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
 .js .filters { display: flex; }
 .timeline { margin-top: 36px; }
@@ -265,10 +258,9 @@
   .sun, .moon { width: 64px; height: 64px; top: 78px; right: 24px; }
   .on-moment .sun, .on-moment .moon { right: 24px; top: 78px; }
   .page-intro h1.long { max-width: none; }
-  .on-home .sun, .on-home .moon { width: 84px; height: 84px; top: 130px; }
-  .on-journey .sun, .on-journey .moon { left: auto; right: 24px; top: 84px; width: 76px; height: 76px; }
+  .on-home:has(.hand) :is(.sun, .moon) { top: auto; bottom: 232px; right: 12%; width: 84px; height: 84px; } /* behind the cards */
   .cloud { scale: 0.7; }
-  .home-intro, .journey-intro, .thirds, .key-facts, .reading, .moment { grid-template-columns: minmax(0, 1fr); }
+  .home-intro, .thirds, .key-facts, .reading, .moment { grid-template-columns: minmax(0, 1fr); }
   .home-intro { min-height: 0; padding-block: 20px 56px; }
   .section { padding-top: 64px; }
   .page-intro { padding-block: 20px 40px; }
@@ -277,7 +269,8 @@
   .contents { display: none; }
   .prose { font-size: 17px; }
   .prose h2 { font-size: 28px; }
-  .journey-intro { gap: 24px; padding-block: 20px 36px; }
+  .journey-intro { padding-block: 20px 36px; }
+  .journey-intro .thirds { gap: 16px; margin-top: 28px; }
   .skills { padding-top: 20px; }
   .filters { margin-top: 36px; }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

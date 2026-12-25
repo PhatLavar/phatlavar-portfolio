@@ -19,7 +19,7 @@ interface Props {
   image?: ImageMetadata;
   section?: 'projects' | 'journey' | 'writing';
   /** Which sky layout to use. */
-  sky?: 'on-home' | 'on-journey' | 'on-moment';
+  sky?: 'on-home' | 'on-moment';
   hideFromSearch?: boolean;
 }
 const { title, description, image, section, sky, hideFromSearch = false } = Astro.props;
@@ -96,7 +96,9 @@ const menu = [
       </div>
     </footer>
     <script>
-      document.querySelector('.theme')?.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>('.theme')?.addEventListener('click', (event) => {
+        // After a mouse click, don't leave a focus ring around the icon. Keyboard users still get one.
+        if (event.detail > 0) (event.currentTarget as HTMLButtonElement).blur();
         const theme = document.documentElement.dataset.theme === 'night' ? 'day' : 'night';
         document.documentElement.dataset.theme = theme;
         try { localStorage.setItem('theme', theme); } catch {}

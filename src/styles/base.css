@@ -9,7 +9,7 @@
   --flip: 1s; /* a card turning over */
   --enter: 1.2s; /* things arriving when a page opens */
   --step: 0.12s; /* the wait between one card and the next */
-  --dusk: 1.8s; /* day to night and back */
+  --dusk: 0.7s; /* day to night and back */
   --ease: cubic-bezier(0.22, 1, 0.36, 1); /* starts gently quick, settles slowly */
   --ease-turn: cubic-bezier(0.65, 0, 0.35, 1); /* slow at both ends */
 }
