@@ -1,0 +1,66 @@
+---
+// The four tiles beside your name on Home: you, then the newest project, post and moment.
+import { hasResume, label, site, text } from '../lib/data';
+import { getOwnerPhoto, monthYear, newest, url, year, type Moment, type Post, type Project } from '../lib/entries';
+import Icon from './Icon.astro';
+import Picture from './Picture.astro';
+
+interface Props {
+  projects: Project[];
+  posts: Post[];
+  moments: Moment[];
+}
+const [project, post, moment] = [newest(Astro.props.projects), newest(Astro.props.posts), newest(Astro.props.moments)];
+const words = text.home;
+const photo = await getOwnerPhoto();
+const links = [...(hasResume ? [{ label: text.menu.resume, url: url('/files/resume.pdf') }] : []), ...site.links];
+
+const latest = [
+  project && {
+    icon: 'projects' as const, name: words.latestProject, href: `/projects/${project.id}/`, entry: project.data,
+    image: project.data.cover, about: `${label(project.data.category)}, ${year(project.data.date)}`,
+  },
+  post && {
+    icon: 'writing' as const, name: words.latestWriting, href: `/writing/${post.id}/`, entry: post.data,
+    image: post.data.cover, about: `${label(post.data.type)}, ${monthYear(post.data.date)}`,
+  },
+  moment && {
+    icon: 'journey' as const, name: words.latestMoment, href: `/journey/${moment.id}/`, entry: moment.data,
+    image: moment.data.photos[0], about: `${moment.data.place ?? label(moment.data.category)}, ${monthYear(moment.data.date)}`,
+  },
+].filter((item) => item !== undefined);
+---
+
+<div class="tiles">
+  <div class="tile panel me" style="--order:0">
+    <p class="tile-name"><Icon name="me" />{words.aboutMe}</p>
+    <div class="portrait">
+      {photo ? (
+        <Picture image={photo} shape="square" sizes="(max-width: 1000px) 90vw, 260px" first />
+      ) : (
+        <svg class="figure" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <path d="M22 206c0-52 32-78 78-78s78 26 78 78z"></path><circle cx="100" cy="84" r="42"></circle>
+        </svg>
+      )}
+      <div class="tile-links">
+        {links.map((link, order) => <a class:list={['button small', order > 0 && 'outline']} href={link.url}>{link.label}</a>)}
+      </div>
+    </div>
+  </div>
+  {latest.map(({ icon, name, href, entry, image, about }, order) => (
+    <a class="tile panel" style={`--order:${order + 1}`} href={url(href)}>
+      <span class="tile-name"><Icon name={icon} />{name}</span>
+      {image && (
+        <span class="tile-picture shine">
+          <Picture image={image} shape="wide" sizes="(max-width: 760px) 130px, (max-width: 1000px) 45vw, 260px" first decorative />
+          {entry.draft && <span class="draft">{label('draft')}</span>}
+        </span>
+      )}
+      <span class="tile-text">
+        <strong class="clamp">{entry.title}</strong>
+        {!image && <span class="clamp">{entry.description}</span>}
+        <small>{about}</small>
+      </span>
+    </a>
+  ))}
+</div>

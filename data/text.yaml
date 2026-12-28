@@ -15,7 +15,11 @@ home:
   projectsButton: "See my projects"
   journeyButton: "My journey"
   alias: "a.k.a." # before your nickname
-  cardLink: "Read more" # on the back of each card
+  # The four tiles beside your name
+  aboutMe: "About me"
+  latestProject: "Latest project"
+  latestWriting: "Latest writing" # appears after your first post
+  latestMoment: "Latest moment"
   projectsTitle: "Things I built"
   projectsLink: "See all projects"
   storyButton: "Read the story" # on the big pinned project, here and on Projects
@@ -91,5 +95,4 @@ labels:
 screenReader:
   skip: "Skip to content"
   menu: "Main"
-  cards: "Moments from my journey. Choose a card to flip it."
   filters: "Filter moments"

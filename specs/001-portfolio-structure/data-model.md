@@ -29,12 +29,11 @@ Settings: `title`, `description`, `date`, `category`, `role`, `tags`, `cover`, `
 ## Moment
 
 Settings: `title`, `description`, `date`, `category`, `photos`, `draft`, and optional `place`,
-`endDate`, `featured`.
+`endDate`.
 
 - `photos` has at least one item. The first is used on cards.
 - Moments are grouped by the year of `date`.
-- Home shows the five newest featured moments. With fewer, the hand has fewer cards. With none, it is
-  left out.
+- Home shows the newest moment in a tile. With none, the tile is left out.
 - A card's back shows `place`, or the category when there is no `place`.
 - "Newer" and "Older" are left out at each end of the timeline.
 

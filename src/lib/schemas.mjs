@@ -58,7 +58,6 @@ export function entrySchemas(image) {
         category: z.enum(momentCategories),
         place: words.optional(),
         photos: z.array(picture).min(1),
-        featured: z.boolean().default(false),
       }),
     ),
     writing: z.strictObject({
@@ -71,6 +70,21 @@ export function entrySchemas(image) {
 }
 
 /**
+ * The details in data/site.yaml.
+ * @template {z.ZodType} Image
+ * @param {Image} image As in entrySchemas.
+ */
+export const siteSchema = (image) =>
+  z.strictObject({
+    name: words,
+    nickname: words,
+    tagline: words,
+    intro: words,
+    photo: z.strictObject({ src: image, alt: words }).optional(),
+    links: z.array(z.strictObject({ label: words, url: z.url() })).min(1),
+  });
+
+/**
  * A group of words where every key is required.
  * @template {string} Key
  * @param {readonly Key[]} keys
@@ -79,13 +93,7 @@ const wordsFor = (keys) =>
   z.strictObject(/** @type {Record<Key, typeof words>} */ (Object.fromEntries(keys.map((key) => [key, words]))));
 
 export const dataSchemas = {
-  site: z.strictObject({
-    name: words,
-    nickname: words,
-    tagline: words,
-    intro: words,
-    links: z.array(z.strictObject({ label: words, url: z.url() })).min(1),
-  }),
+  site: siteSchema(z.string().startsWith('./', 'must start with ./')),
   skills: z.array(
     z
       .strictObject({ group: words, items: z.array(words).min(1), best: z.array(words).default([]) })
@@ -97,7 +105,7 @@ export const dataSchemas = {
   text: z.strictObject({
     menu: wordsFor(['projects', 'journey', 'writing', 'resume', 'open', 'night', 'day']),
     home: wordsFor([
-      'projectsButton', 'journeyButton', 'alias', 'cardLink', 'projectsTitle', 'projectsLink', 'storyButton',
+      'projectsButton', 'journeyButton', 'alias', 'aboutMe', 'latestProject', 'latestWriting', 'latestMoment', 'projectsTitle', 'projectsLink', 'storyButton',
       'factsTitle', 'factsLink', 'writingTitle', 'writingLink',
     ]).extend({ facts: z.array(z.strictObject({ title: words, text: words })) }),
     projects: wordsFor(['title', 'intro']),
@@ -108,6 +116,6 @@ export const dataSchemas = {
     notFound: wordsFor(['title', 'text', 'button']),
     footer: wordsFor(['title']),
     labels: wordsFor([...projectCategories, ...momentCategories, ...postTypes, 'draft', 'to', 'now']),
-    screenReader: wordsFor(['skip', 'menu', 'cards', 'filters']),
+    screenReader: wordsFor(['skip', 'menu', 'filters']),
   }),
 };

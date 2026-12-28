@@ -6,7 +6,7 @@ import { stringify } from 'yaml';
 
 const SECRET = 'SECRETCAMERA';
 
-export async function makeSite(name, { projects = 4, moments = 6, posts = 2, resume = true } = {}) {
+export async function makeSite(name, { projects = 4, moments = 6, posts = 2, resume = true, photo = true } = {}) {
   const root = `tests/.sites/${name}`;
   rmSync(root, { recursive: true, force: true });
   mkdirSync(`${root}/data`, { recursive: true });
@@ -19,6 +19,7 @@ export async function makeSite(name, { projects = 4, moments = 6, posts = 2, res
   }
   writeFileSync(`${root}/data/site.yaml`, stringify({
     name: 'Test Person', nickname: 'Tester', tagline: 'Web · AI · Games', intro: 'I test this site.',
+    ...(photo ? { photo: { src: './me.jpg', alt: 'Test Person smiling' } } : {}),
     links: [{ label: 'GitHub', url: 'https://github.com/example' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/example' }],
   }));
   writeFileSync(`${root}/data/skills.yaml`, stringify([{ group: 'Languages', items: ['Python', 'TypeScript'], best: ['Python'] }, { group: 'AI agents and automation', items: ['Microsoft Copilot Studio', 'Power Automate'] }, { group: 'Tools', items: ['Git'], best: ['Git'] }]));
@@ -30,6 +31,8 @@ export async function makeSite(name, { projects = 4, moments = 6, posts = 2, res
   const wide = await picture(1600, 900, '#3d7fb8');
   const square = await picture(1600, 1600, '#ffd84d');
   const tall = await picture(900, 1600, '#0b3b70'); // not square on purpose
+
+  if (photo) writeFileSync(`${root}/data/me.jpg`, tall);
 
   const entry = (folder, id, settings, body, images) => {
     const dir = join(root, 'content', folder, id);
@@ -56,7 +59,7 @@ export async function makeSite(name, { projects = 4, moments = 6, posts = 2, res
       title: n === 1 ? 'A much longer title that has to fit on a small phone without breaking the card' : `Moment ${n}`,
       description: 'A small story.', date: date(n * 3), category: categories[n % 4], ...(n === 0 ? { place: 'Somewhere' } : {}),
       photos: [{ src: './images/a.jpg', alt: 'A yellow square' }, ...(n === 0 ? [{ src: './images/b.jpg', alt: 'A tall picture' }, { src: './images/a.jpg', alt: 'Another square' }] : [])],
-      draft: false, featured: n < 5,
+      draft: false,
     }, 'The full story.', { 'a.jpg': square, 'b.jpg': tall });
   }
 

@@ -1,10 +1,11 @@
 ---
 // Small icons for the menu, drawn for this site.
 interface Props {
-  name: 'projects' | 'journey' | 'writing' | 'resume';
+  name: 'me' | 'projects' | 'journey' | 'writing' | 'resume';
 }
 const { name } = Astro.props;
 const shapes = {
+  me: 'M4 21c0-5 3-7 8-7s8 2 8 7M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8', // a person
   projects: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', // a block
   journey: 'M7 21V4M7 4h11l-3 4 3 4H7M4 21h6', // a flag
   writing: 'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4', // a pencil

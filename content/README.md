@@ -20,7 +20,7 @@ content/
         └── images/
 
 data/
-├── site.yaml                       name, intro, links
+├── site.yaml                       name, intro, photo, links
 ├── text.yaml                       headings, buttons and short text on every page
 └── skills.yaml                     technologies, in groups
 ```
@@ -31,7 +31,11 @@ data/
 | `content/journey/` | One card on the Journey timeline, and a page at `/journey/<folder-name>` |
 | `content/writing/` | Writing list, and a page at `/writing/<folder-name>` |
 
-The resume will be a single file at `public/files/resume.pdf`. Replace it to update it.
+The resume will be a single file at `public/files/resume.pdf`. Replace it to update it. Once it's there,
+links to it appear in the menu and on your photo.
+
+Your photo on Home goes in `data/`, such as `data/photo.webp`. Then fill in `photo` in `data/site.yaml`.
+Until then, a simple drawn figure shows instead.
 
 ## Add an entry in 4 steps
 
@@ -44,7 +48,7 @@ The resume will be a single file at `public/files/resume.pdf`. Replace it to upd
 
 | To change | Edit |
 |---|---|
-| Your name, nickname, intro or contact links | `data/site.yaml` |
+| Your name, nickname, intro, photo or contact links | `data/site.yaml` |
 | Headings, buttons, short page intros or quick facts | `data/text.yaml` |
 | Your skills, and the ones to highlight (`best`) | `data/skills.yaml` |
 | Names of categories and post types | `labels` in `data/text.yaml` |
@@ -56,11 +60,13 @@ Every card image is one you add. Only the sky (sun, moon and clouds) is drawn by
 
 | Card | Image | Words |
 |---|---|---|
-| Hand of cards on Home | First photo of each journey entry with `featured: true`, newest five | Front: `title`. Back: `place` (or `category` if there is none) and `description` |
+| Latest project on Home | The newest project's `cover` | `title`, `category` and `date` |
+| Latest writing on Home | The newest post's `cover`. Without one, its `description` shows | `title`, `type` and `date` |
+| Latest moment on Home | First photo of the newest journey entry | `title`, `place` (or `category` if there is none) and `date` |
 | Journey card | First photo of the entry | `title` and `category` |
 | Project card | The project's `cover` | `title`, `description`, `category`, `date` and `tags` |
 
-Keep a journey `description` under about 90 characters so it fits on the back of a card.
+The three latest tiles on Home pick the newest entry by `date`, so they update by themselves.
 
 ## See your changes
 
@@ -134,7 +140,6 @@ Delete any optional setting you don't need.
 | `photos` | yes | One or more square photos, each with `src` and `alt`. The first is the main one |
 | `place` | no | Company, school or location |
 | `endDate` | no | For something that lasted a while |
-| `featured` | no | `true` also shows it on Home |
 
 The text can be one line or a full story.
 
@@ -149,6 +154,7 @@ The text can be one line or a full story.
 ## Image tips
 
 - **Journey photos:** square (1:1), about 1600 × 1600 pixels.
+- **Your photo:** square (1:1), at least 800 × 800 pixels.
 - **Covers for projects and writing:** wide (16:9), about 1600 × 900 pixels.
 - Use `.webp` or `.jpg`, ideally under 500 KB each.
 

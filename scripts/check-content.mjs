@@ -35,6 +35,15 @@ function readYaml(file, source) {
   }
 }
 
+/** Reports an image that is missing or very large. */
+function checkImage(file, setting, path, src) {
+  if (!existsSync(path)) {
+    add(problems, file, `${setting}: can't find ${src}`);
+  } else if (statSync(path).size > MAX_KB * 1024) {
+    add(warnings, file, `${setting}: ${src} is ${Math.round(statSync(path).size / 1024)} KB. Aim for under ${MAX_KB} KB`);
+  }
+}
+
 // data/
 for (const [name, schema] of Object.entries(dataSchemas)) {
   const file = `data/${name}.yaml`;
@@ -45,6 +54,8 @@ for (const [name, schema] of Object.entries(dataSchemas)) {
   const source = readFileSync(join(root, file), 'utf8');
   const value = readYaml(file, source);
   if (value !== undefined) checkSettings(file, schema, value);
+  const photo = value?.photo?.src;
+  if (name === 'site' && typeof photo === 'string') checkImage(file, 'photo.src', join(root, 'data', photo), photo);
   if (JSON.stringify(value ?? '').includes('[Mock]')) add(problems, file, 'replace the [Mock] text with your own');
 }
 
@@ -94,13 +105,7 @@ for (const [folder, schema] of Object.entries(schemas)) {
     }
 
     for (const [setting, src] of images) {
-      if (typeof src !== 'string') continue;
-      const path = join(dir, src);
-      if (!existsSync(path)) {
-        add(problems, file, `${setting}: can't find ${src}`);
-      } else if (statSync(path).size > MAX_KB * 1024) {
-        add(warnings, file, `${setting}: ${src} is ${Math.round(statSync(path).size / 1024)} KB. Aim for under ${MAX_KB} KB`);
-      }
+      if (typeof src === 'string') checkImage(file, setting, join(dir, src), src);
     }
   }
 }

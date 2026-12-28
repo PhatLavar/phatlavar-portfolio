@@ -19,7 +19,7 @@ for (const theme of ['day', 'night'] as const) {
       expect(violations.map((item) => `${item.id}: ${item.nodes[0].html} ${item.nodes[0].failureSummary}`)).toEqual([]);
       const wide = await page.evaluate(() => {
         window.scrollTo(500, 0);
-        return window.scrollX || [...document.querySelectorAll('main *, header *, footer *')].filter((el) => !el.closest('.sky, .hand, pre, .menu') && el.getBoundingClientRect().right > innerWidth + 1).length;
+        return window.scrollX || [...document.querySelectorAll('main *, header *, footer *')].filter((el) => !el.closest('.sky, pre, .menu') && el.getBoundingClientRect().right > innerWidth + 1).length;
       });
       expect(wide).toBe(0);
       expect(errors).toEqual([]);
@@ -27,34 +27,56 @@ for (const theme of ['day', 'night'] as const) {
   }
 }
 
-test('Home shows who, how to explore, and the hand of cards without scrolling', async ({ page }) => {
+test('Home shows who and how to explore without scrolling', async ({ page }) => {
   await page.goto('');
   for (const item of [page.locator('h1'), page.getByText('I test this site.'), page.getByText('Web · AI · Games'), page.getByRole('link', { name: 'See my projects' })]) {
     await expect(item).toBeInViewport({ ratio: 1 });
   }
-  await expect(page.locator('.hand-card')).toHaveCount(5);
 });
 
-test('cards turn over with a click or the keyboard, one at a time, and lead to the story', async ({ page }) => {
+test('the name on Home never breaks in the middle of a word', async ({ page }) => {
+  for (const width of [320, 375, 760, 820, 1000, 1040, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('');
+    const broken = await page.locator('h1').evaluate((title) => {
+      const words = title.firstChild as Text;
+      return [...words.data.matchAll(/\S+/g)].filter((word) => {
+        const range = document.createRange();
+        range.setStart(words, word.index);
+        range.setEnd(words, word.index + word[0].length);
+        return range.getClientRects().length > 1;
+      }).map((word) => word[0]);
+    });
+    expect(broken, `${width}px`).toEqual([]);
+  }
+});
+
+test('the tiles on Home lead to the newest project, post and moment', async ({ page }) => {
   await page.goto('');
-  await page.waitForTimeout(2200);
-  const cards = page.locator('.hand-card');
-  await cards.last().click();
-  await expect(cards.last()).toHaveClass(/open/);
-  await cards.first().locator('button').focus();
-  await page.keyboard.press('Enter');
-  await expect(cards.first().locator('button')).toHaveAttribute('aria-expanded', 'true');
-  await expect(cards.last().locator('button')).toHaveAttribute('aria-expanded', 'false');
-  await page.waitForTimeout(1200);
-  await cards.first().locator('.back p').click(); // a click on the back closes it
-  await expect(cards.first()).not.toHaveClass(/open/);
-  await cards.first().locator('button').focus();
-  await page.keyboard.press('Space');
-  await page.keyboard.press('Tab');
-  await expect(cards.first().getByRole('link')).toBeFocused();
-  await page.waitForTimeout(1200);
-  await cards.first().getByRole('link').click();
-  await expect(page).toHaveURL(/journey\/moment-0\/$/);
+  await expect(page.locator('.tile-name')).toHaveText(['About me', 'Latest project', 'Latest writing', 'Latest moment']);
+  // Project 3 is special and listed first, but project 0 is newer.
+  for (const [name, title, address] of [['Latest project', 'Project 0', 'projects/project-0'], ['Latest writing', 'Post 0', 'writing/post-0'], ['Latest moment', 'Moment 0', 'journey/moment-0']]) {
+    const tile = page.locator('a.tile', { hasText: name });
+    await expect(tile.locator('strong')).toHaveText(title);
+    await expect(tile).toHaveAttribute('href', `/phatlavar-portfolio/${address}/`);
+  }
+});
+
+test('the resume and contact links on the photo appear with a mouse, the keyboard or touch', async ({ page }) => {
+  await page.goto('');
+  const links = page.locator('.tile-links');
+  await expect(links.getByRole('link')).toHaveText(['Resume', 'GitHub', 'LinkedIn']);
+  await expect(page.getByAltText('Test Person smiling')).toBeVisible();
+  const shown = () => links.evaluate((bar) => bar.getBoundingClientRect().bottom <= bar.parentElement!.getBoundingClientRect().bottom + 1);
+  if (await page.evaluate(() => matchMedia('(hover: hover)').matches)) {
+    expect(await shown()).toBe(false);
+    await page.locator('.me').hover();
+    await expect.poll(shown).toBe(true);
+    await page.mouse.move(0, 0);
+    await expect.poll(shown).toBe(false);
+    await links.getByRole('link').first().focus();
+  }
+  await expect.poll(shown).toBe(true);
 });
 
 test('day turns to night smoothly: the sky, page and moon move together', async ({ page }) => {
@@ -169,7 +191,6 @@ test('words at the top of a page stay clear of the sun, moon and hills', async (
         return false;
       });
       return [...hero.querySelectorAll('h1, p, strong, a')].filter((element) => {
-        if (element.closest('.hand')) return false;
         const range = document.createRange();
         range.selectNodeContents(element);
         return [...range.getClientRects()].some((line) => onHill(line) || (line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom));

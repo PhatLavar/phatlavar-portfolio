@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { root } from './lib/root.mjs';
-import { entrySchemas } from './lib/schemas.mjs';
+import { entrySchemas, siteSchema } from './lib/schemas.mjs';
 
 const entries = (folder: string) =>
   glob({
@@ -11,6 +11,11 @@ const entries = (folder: string) =>
   });
 
 export const collections = {
+  // Only for your photo, so it gets the same treatment as every other image.
+  site: defineCollection({
+    loader: glob({ pattern: 'site.yaml', base: `${root}/data` }),
+    schema: ({ image }) => siteSchema(image()),
+  }),
   projects: defineCollection({
     loader: entries('projects'),
     schema: ({ image }) => entrySchemas(image()).projects,

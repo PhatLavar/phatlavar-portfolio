@@ -21,6 +21,12 @@ export const getMoments = async () => (await getCollection('journey', visible)).
 
 export const getPosts = async () => (await getCollection('writing', visible)).sort(newestFirst);
 
+/** The newest by date, whatever order the list is in. */
+export const newest = <Entry extends Project | Moment | Post>(entries: Entry[]): Entry | undefined => [...entries].sort(newestFirst)[0];
+
+/** Your picture, from data/site.yaml. */
+export const getOwnerPhoto = async () => (await getCollection('site'))[0]?.data.photo;
+
 /** Adds the folder the site is published in, such as /phatlavar-portfolio. */
 export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
 

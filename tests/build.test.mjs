@@ -20,7 +20,7 @@ const page = (out, path) => readFileSync(`${out}/${path}index.html`, 'utf8');
 let full, empty, large;
 before(async () => {
   large = await build('large', { projects: 30, moments: 100, posts: 100 });
-  empty = await build('empty', { projects: 1, moments: 0, posts: 0, resume: false });
+  empty = await build('empty', { projects: 1, moments: 0, posts: 0, resume: false, photo: false });
   full = await build('full'); // last, because the browser tests use it
 });
 
@@ -43,7 +43,8 @@ test('empty sections and a missing resume disappear', () => {
     const html = page(empty, path);
     assert.ok(!html.includes('/writing/') && !html.includes('resume.pdf'), path);
   }
-  assert.ok(!page(empty, '').includes('class="hand"'));
+  assert.ok(!page(empty, '').includes('Latest moment') && !page(empty, '').includes('Latest writing'));
+  assert.ok(page(empty, '').includes('class="figure"') && !page(full, '').includes('class="figure"')); // a drawing until there is a photo
   assert.ok(!page(empty, 'journey/').includes('data-show'));
   assert.ok(page(full, '').includes('/writing/') && page(full, '').includes('resume.pdf'));
 });

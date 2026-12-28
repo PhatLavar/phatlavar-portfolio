@@ -6,7 +6,6 @@
   /* Every speed on the site. Larger numbers are slower. */
   --quick: 0.25s; /* buttons and links */
   --lift: 0.6s; /* a card rising under the mouse */
-  --flip: 1s; /* a card turning over */
   --enter: 1.2s; /* things arriving when a page opens */
   --step: 0.12s; /* the wait between one card and the next */
   --dusk: 0.7s; /* day to night and back */

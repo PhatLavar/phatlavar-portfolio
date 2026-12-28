@@ -3,6 +3,10 @@ name: Nguyễn Tấn Phát # the big name on Home
 nickname: PhatLavar # shown in the menu, and under your name
 tagline: Web · AI · Games
 intro: "[Mock] I build for the web, teach computers to hear chords, and collect Pokémon cards."
+# Your photo on Home. Put a square image in this folder, then remove the # from these three lines.
+# photo:
+#   src: ./photo.webp
+#   alt: "Describe the photo in a few words"
 links:
   - label: GitHub
     url: https://github.com/PhatLavar
