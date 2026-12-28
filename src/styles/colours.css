@@ -17,7 +17,7 @@
   --edge: #0b2540;
   --drop: #0b2540;
   --glow: rgb(140 203 255 / 0); /* night only */
-  --outline: 2.5px solid var(--edge);
+  --outline: 3px solid var(--edge);
   --hill-far: #a9cdea;
   --hill-mid: #8ccbff;
   --hill-near: #0b5cad;

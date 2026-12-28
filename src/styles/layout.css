@@ -11,7 +11,7 @@
   align-items: center;
   width: min(1120px, 100% - 80px);
   height: 64px;
-  margin: 20px auto 26px;
+  margin: 20px auto var(--gap);
   padding-inline: 22px 12px;
 }
 .top a { display: inline-flex; align-items: center; min-height: 44px; font: 600 17px var(--title-font); text-decoration: none; }
@@ -23,7 +23,7 @@
 .top nav a[aria-current] { background: var(--action); color: var(--on-action); }
 .top nav a:focus-visible { outline-offset: -5px; }
 .top nav a[aria-current]:focus-visible { outline-color: currentColor; }
-.icon { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 
 /* Day and night icon */
 .theme {
@@ -33,7 +33,6 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   color: var(--ink);
   cursor: pointer;
@@ -68,7 +67,6 @@
   display: grid;
   background: var(--card);
   border: var(--outline);
-  border-radius: 16px;
   box-shadow: 5px 5px 0 var(--drop), 0 0 22px var(--glow);
 }
 .menu[open] nav { animation: rise 0.45s var(--ease); }
@@ -77,15 +75,15 @@
 .hero {
   position: relative;
   width: min(1120px, 100% - 80px);
+  min-height: 360px;
   margin-inline: auto;
   padding-bottom: 130px; /* room for the hills */
   border: var(--outline);
-  border-radius: 24px;
   background: linear-gradient(var(--sky), var(--page));
   box-shadow: 6px 6px 0 var(--drop), 0 0 22px var(--glow);
 }
 .hero > :not(.sky) { position: relative; }
-.sky { position: absolute; inset: 0; overflow: hidden; border-radius: 21px; pointer-events: none; }
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .sun, .moon {
   position: absolute;
   right: 40px;
@@ -120,7 +118,7 @@
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 
 /* Home */
-.board-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px; }
+.board-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: var(--gap); }
 .board-top .hero { width: auto; margin: 0; padding: 30px 32px 164px; }
 .board-top .intro > div { width: 100%; }
 .board-top h1 { max-width: calc(100% - 124px); font-size: clamp(44px, 5.3vw, 66px); line-height: 1.2; } /* room for Vietnamese accents */
@@ -140,7 +138,7 @@
   margin-bottom: 32px;
 }
 .fact.panel { padding: 24px 26px 28px; }
-.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .fact strong { display: block; margin-bottom: 6px; font: 800 25px/1.15 var(--title-font); }
 
 /* Page headings */
@@ -154,7 +152,7 @@
 .key-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 28px; }
 .key-facts dt { color: var(--muted); font-size: 16px; }
 .key-facts dd { margin: 0; font: 800 21px/1.25 var(--title-font); }
-.key-facts { margin-block: 32px 0; }
+.key-facts { margin-block: var(--gap) 0; }
 .reading { display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 72px; padding-top: 64px; }
 .contents { align-self: start; display: grid; justify-items: start; gap: 2px; }
 .contents a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
@@ -167,17 +165,16 @@
 .prose h3 { margin-top: 36px; font-size: 24px; }
 .prose a { color: var(--action); }
 .prose ul, .prose ol { padding-left: 24px; }
-.prose blockquote { margin-inline: 0; padding: 20px 24px; border-radius: 14px; background: var(--sky); }
+.prose blockquote { margin-inline: 0; padding: 20px 24px; background: var(--sky); }
 .prose pre {
   padding: 20px;
   overflow-x: auto;
-  border-radius: 14px;
   background: var(--band) !important;
   font: 15px/1.6 ui-monospace, Consolas, monospace;
 }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }
-.prose img { width: 100%; border: var(--outline); border-radius: 20px; }
+.prose img { width: 100%; border: var(--outline); }
 .caption { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
 
 .neighbours {
@@ -270,7 +267,7 @@
 .timeline { margin-top: 36px; }
 .year { margin-bottom: 52px; }
 .year h2 { margin-bottom: 18px; font-size: 40px; }
-.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
 
 /* One moment. The sun sits behind the photos, away from the title. */
 .on-moment .sun, .on-moment .moon { right: 51%; top: 28px; }
@@ -282,21 +279,20 @@
   padding-block: 20px 70px;
 }
 .moment h1 { font-size: clamp(34px, 4.4vw, 54px); }
-.more-photos { display: grid; margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px; }
-.more-photos img { width: 100%; border: var(--outline); border-radius: 20px; }
+.more-photos { display: grid; margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); padding-top: var(--gap); }
+.more-photos img { width: 100%; border: var(--outline); }
 
 /* Writing */
 .post-row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 270px minmax(0, 1fr);
   align-items: center;
-  padding: 18px;
   text-decoration: none;
 }
 .post-row.no-cover { grid-template-columns: minmax(0, 1fr); }
-.post-row + .post-row { margin-top: 24px; }
-.post-row img { width: 100%; border-radius: 10px; }
+.post-row + .post-row { margin-top: var(--gap); }
+.post-row img { width: 100%; height: 100%; object-fit: cover; border-right: var(--outline); }
+.post-row > div { padding: 20px 26px 22px; }
 .post-row .title { margin-bottom: 8px; font-size: 27px; transition: color var(--quick); }
 .post-row:hover .title { color: var(--action); }
 .narrow { max-width: 760px; }
@@ -304,7 +300,7 @@
 /* Page not found */
 .missing { display: grid; justify-items: center; gap: 22px; padding-block: 40px 60px; text-align: center; }
 .missing h1 { font-size: clamp(40px, 6vw, 72px); }
-.empty-card { width: 190px; aspect-ratio: 1 / 1.2; border: 3px dashed var(--action); border-radius: 18px; rotate: -5deg; }
+.empty-card { width: 190px; aspect-ratio: 1 / 1.2; border: 3px dashed var(--action); rotate: -5deg; }
 
 .footer { margin-top: 96px; border-top: var(--outline); background: var(--band); color: #fff; }
 .footer .button { background: #fff; color: var(--band-ink); }
@@ -333,9 +329,10 @@
 }
 
 @media (max-width: 760px) {
+  :root { --gap: 20px; }
   .wide { padding-inline: 20px; }
   .top, .hero { width: calc(100% - 40px); }
-  .top { gap: 10px; height: 62px; margin-block: 14px 20px; padding-inline: 16px 8px; }
+  .top { gap: 10px; height: 62px; margin-block: 14px var(--gap); padding-inline: 16px 8px; }
   .menu nav a { font-size: 19px; min-height: 54px; }
   .top > nav { display: none; }
   .menu { display: block; }
@@ -348,7 +345,6 @@
   .cloud { scale: 0.7; }
   .thirds, .key-facts, .reading, .moment { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-bottom: 160px; }
-  .board-top { gap: 22px; }
   .board-top .hero { padding: 20px 20px 170px; }
   .cloud.high { display: none; }
   .board-top h1 { max-width: none; }
@@ -382,10 +378,10 @@
   .skill-card { padding: 22px 24px 28px; }
   .skill-card .best-list { margin-top: 30px; }
   .filters { margin-top: 36px; }
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .moment { gap: 32px; padding-block: 12px 16px; }
-  .post-row { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: start; }
-  .post-row img { aspect-ratio: 1; object-fit: cover; }
+  .post-row { grid-template-columns: 104px minmax(0, 1fr); }
+  .post-row > div { padding: 14px 14px 16px; }
   .post-row .title { font-size: 20px; }
   .neighbours { margin-top: 52px; }
   .neighbours strong { font-size: 24px; }

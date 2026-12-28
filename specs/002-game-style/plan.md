@@ -14,7 +14,7 @@ visitors should find who the owner is, the best projects and contact links as qu
 |---|---|
 | Home layout | A board of panels at the top, full-width sections below |
 | Beside the name | Four tiles: the owner's photo with resume and contact links, then the newest project, post and moment. These replaced the flipping cards |
-| Panels, cards, buttons | Rounded corners, dark outline, solid offset shadow |
+| Panels, cards, buttons | Square corners, dark outline, solid offset shadow, one shared gap, pictures flush to the edges. Rounded corners were tried first and dropped |
 | Neon | Night only, in the existing light blue |
 | Scene | Blue game-map hills with a dotted path and a flag. The sun, moon and clouds stay |
 | Title font | Squared and techy, with Vietnamese letters. Tektur was picked to fit this |

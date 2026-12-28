@@ -62,6 +62,20 @@ test('the tiles on Home lead to the newest project, post and moment', async ({ p
   }
 });
 
+test('boxes have square corners, and pictures in neighbouring tiles line up', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // measure where the tiles end up, not while they slide in
+  for (const path of ['', 'projects/', 'journey/', 'journey/moment-0/', 'writing/post-0/']) {
+    await page.goto(path);
+    const round = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => getComputedStyle(el).borderRadius !== '0px').map((el) => el.className));
+    expect(round, path || 'home').toEqual([]);
+  }
+  if (isPhone(page)) return;
+  await page.goto('');
+  await page.locator('.tile strong').last().evaluate((title) => { title.textContent = 'A longer title that needs two lines here'; });
+  const ends = await page.locator('.tile-picture').evaluateAll((pictures) => pictures.slice(-2).map((picture) => Math.round(picture.getBoundingClientRect().bottom)));
+  expect(ends[0]).toBe(ends[1]);
+});
+
 test('the resume and contact links on the photo appear with a mouse, the keyboard or touch', async ({ page }) => {
   await page.goto('');
   const links = page.locator('.tile-links');
