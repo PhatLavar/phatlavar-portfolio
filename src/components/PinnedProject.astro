@@ -11,7 +11,7 @@ const { project, heading: Heading = 'h3' } = Astro.props;
 const { title, description, category, date, tags, cover, draft } = project.data;
 ---
 
-<div class="pinned">
+<div class="pinned panel">
   <div class="stack">
     {draft && <span class="draft">{label('draft')}</span>}
     <Heading class="large">{title}</Heading>

@@ -1,6 +1,6 @@
 /* Text, links and buttons. */
 :root {
-  --title-font: 'Bricolage Grotesque Variable', sans-serif;
+  --title-font: 'Tektur Variable', sans-serif;
   --text-font: 'Be Vietnam Pro', sans-serif;
 
   /* Every speed on the site. Larger numbers are slower. */
@@ -33,8 +33,8 @@ h1, h2, h3 {
   margin: 0;
   font-family: var(--title-font);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -67,24 +67,34 @@ img { display: block; max-width: 100%; height: auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 50px;
   padding: 0 22px;
-  border: 2px solid var(--action);
-  border-radius: 999px;
+  border: var(--outline);
+  border-radius: 14px;
   background: var(--action);
   color: var(--on-action);
-  font: 600 16px var(--text-font);
+  font: 700 17px var(--title-font);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--quick), color var(--quick), scale var(--quick);
+  box-shadow: 0 var(--depth) 0 var(--drop), 0 0 16px var(--glow);
+  --depth: 5px;
+  transition: translate var(--quick), box-shadow var(--quick);
 }
-.button:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
-.button:active { scale: 0.96; }
-.button.outline, .button[aria-pressed='false'] { background: transparent; color: var(--action); }
-.button.outline:hover, .button[aria-pressed='false']:hover {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
+/* Pressed down like a game button. The shadow shrinks as much as the button drops. */
+.button:hover { --depth: 2px; translate: 0 3px; }
+.button:active, .button[aria-pressed='true'] { --depth: 0px; translate: 0 5px; }
+.button.outline, .button[aria-pressed='false'] { background: var(--card); color: var(--action); }
+
+/* The outlined box used for cards, the menu and pictures. */
+.panel {
+  border: var(--outline);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 6px 6px 0 var(--drop), 0 0 22px var(--glow);
+}
+a.panel { transition: translate var(--lift) var(--ease), box-shadow var(--lift) var(--ease); }
+@media (hover: hover) {
+  a.panel:hover { translate: -3px -3px; box-shadow: 10px 10px 0 var(--drop), 0 0 34px var(--glow); }
 }
 .button.small { min-height: 44px; padding: 0 16px; font-size: 15px; }
 

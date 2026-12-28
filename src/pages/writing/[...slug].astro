@@ -43,7 +43,7 @@ const words = text.writing;
         </div>
       </div>
       <article class="wide narrow">
-        {post.data.cover && <div class="cover main"><Picture image={post.data.cover} shape="wide" sizes="(max-width: 760px) 100vw, 680px" first /></div>}
+        {post.data.cover && <div class="cover main panel"><Picture image={post.data.cover} shape="wide" sizes="(max-width: 760px) 100vw, 680px" first /></div>}
         <div class="prose page-body"><Content components={{ img: StoryImage }} /></div>
       </article>
     </Base>

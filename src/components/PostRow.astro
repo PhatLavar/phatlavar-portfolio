@@ -11,7 +11,7 @@ const { post, heading: Heading = 'h2' } = Astro.props;
 const { title, description, type, date, topics, cover, draft } = post.data;
 ---
 
-<a class:list={['post-row', !cover && 'no-cover']} href={url(`/writing/${post.id}/`)}>
+<a class:list={['post-row panel', !cover && 'no-cover']} href={url(`/writing/${post.id}/`)}>
   {cover && <Picture image={cover} shape="wide" sizes="220px" decorative />}
   <div>
     {draft && <span class="draft">{label('draft')}</span>}

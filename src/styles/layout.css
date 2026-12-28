@@ -9,13 +9,21 @@
   z-index: 9;
   display: flex;
   align-items: center;
-  gap: 8px 28px;
-  height: 80px;
+  width: min(1120px, 100% - 80px);
+  height: 64px;
+  margin: 20px auto 26px;
+  padding-inline: 22px 12px;
 }
-.top a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
-.top .name { margin-right: auto; font: 800 22px var(--title-font); }
-.top nav { display: flex; gap: 28px; }
-.top .name { letter-spacing: -0.02em; }
+.top a { display: inline-flex; align-items: center; min-height: 44px; font: 600 17px var(--title-font); text-decoration: none; }
+.top .name { margin-right: auto; font-size: 22px; font-weight: 800; }
+.top nav a { gap: 9px; padding-inline: 18px; transition: background-color var(--quick), color var(--quick); }
+.top > nav { display: flex; align-self: stretch; margin-right: 12px; border-right: var(--outline); }
+.top > nav a { border-left: var(--outline); }
+.top nav a:hover { background: var(--sky); }
+.top nav a[aria-current] { background: var(--action); color: var(--on-action); }
+.top nav a:focus-visible { outline-offset: -5px; }
+.top nav a[aria-current]:focus-visible { outline-color: currentColor; }
+.icon { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Day and night icon */
 .theme {
@@ -23,7 +31,6 @@
   position: relative;
   width: 44px;
   height: 44px;
-  margin-inline: -10px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -57,44 +64,54 @@
   right: 0;
   top: 54px;
   width: 220px;
-  padding: 10px 18px;
+  overflow: hidden;
   display: grid;
-  justify-items: start;
-  gap: 0;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border: var(--outline);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--drop), 0 0 22px var(--glow);
 }
 .menu[open] nav { animation: rise 0.45s var(--ease); }
-.menu nav a { min-height: 50px; font-size: 19px; }
 
-/* Sky. The hero reaches up behind the menu. */
+/* The scene panel at the top of every page. */
 .hero {
   position: relative;
-  margin-top: -80px;
-  padding-top: 80px;
+  width: min(1120px, 100% - 80px);
+  margin-inline: auto;
+  padding-bottom: 130px; /* room for the hills */
+  border: var(--outline);
+  border-radius: 24px;
   background: linear-gradient(var(--sky), var(--page));
+  box-shadow: 6px 6px 0 var(--drop), 0 0 22px var(--glow);
 }
 .hero > :not(.sky) { position: relative; }
-.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky { position: absolute; inset: 0; overflow: hidden; border-radius: 21px; pointer-events: none; }
 .sun, .moon {
   position: absolute;
-  right: 9%;
-  top: 92px;
-  width: 128px;
-  height: 128px;
+  right: 40px;
+  top: 32px;
+  width: 104px;
+  height: 104px;
   transition: translate var(--dusk) var(--ease-turn), opacity var(--dusk) var(--ease-turn);
 }
+.sun, .moon { overflow: visible; stroke: var(--edge); stroke-width: 3; stroke-linejoin: round; }
 .sun { fill: var(--sun); }
 .moon { fill: #eaf5ff; }
 /* The sun sets as the moon rises. */
 .moon, [data-theme='night'] .sun { translate: 0 300px; opacity: 0; }
 [data-theme='night'] .moon { translate: 0 0; opacity: 1; }
 .cloud { position: absolute; overflow: visible; fill: var(--cloud); animation: drift 6s var(--ease) backwards; }
-.cloud.high { width: 230px; left: 37%; top: 74px; }
-.cloud.left { width: 320px; left: -70px; bottom: -34px; }
-.cloud.right { width: 270px; right: -60px; bottom: 26px; }
+.cloud.high { width: 130px; right: 96px; top: 84px; }
+.cloud.left { width: 190px; left: -50px; bottom: 26px; }
+.cloud.right { width: 150px; right: 26%; bottom: 120px; }
+.board-top .cloud.right { width: 130px; right: 22px; bottom: 176px; }
+.hills { position: absolute; right: 0; bottom: 0; width: max(100%, 900px); stroke-linejoin: round; stroke-linecap: round; }
+.hill { stroke: var(--edge); stroke-width: 3; }
+.far { fill: var(--hill-far); }
+.mid { fill: var(--hill-mid); }
+.near { fill: var(--hill-near); }
+.map-path { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 0 13; }
+.flag { fill: #fff; stroke: var(--edge); stroke-width: 3.5; }
 .intro > * { animation: rise var(--enter) var(--ease) backwards; }
 .intro > :nth-child(2) { animation-delay: var(--step); }
 .intro > :nth-child(3) { animation-delay: calc(var(--step) * 2); }
@@ -103,20 +120,24 @@
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 
 /* Home */
-.home-intro {
+.board-top { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px; }
+.board-top.alone { grid-template-columns: minmax(0, 1fr); }
+.board-top .hero { width: auto; margin: 0; padding: 30px 32px 164px; }
+.board-top h1 { max-width: calc(100% - 124px); font-size: clamp(44px, 5.3vw, 66px); line-height: 1.2; } /* room for Vietnamese accents */
+/* The moment cards lie on a dotted play mat. */
+.table {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 24px;
   align-items: center;
-  min-height: 572px;
-  padding-block: 24px 88px;
+  background: radial-gradient(circle, var(--line) 1.6px, transparent 2px) 0 0 / 22px 22px var(--card);
 }
-.home-intro h1 { font-size: clamp(54px, 8.4vw, 108px); line-height: 1.2; } /* room for Vietnamese accents */
 .alias { margin-top: 4px; color: var(--muted); font: 600 24px/1.3 var(--title-font); }
-.home-intro .lead { max-width: 34ch; }
+.board-top .lead { max-width: 34ch; }
 
 .section { padding-top: 88px; }
-.section.first { padding-top: 56px; }
+.section.first { padding-top: 72px; }
+.band { margin-top: 88px; padding-block: 64px 72px; border-block: var(--outline); background: var(--sky); }
+.band .text-link { color: var(--ink); }
 .section-title {
   display: flex;
   flex-wrap: wrap;
@@ -125,26 +146,22 @@
   gap: 8px 24px;
   margin-bottom: 32px;
 }
+.fact.panel { padding: 24px 26px 28px; }
 .thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .fact strong { display: block; margin-bottom: 6px; font: 800 25px/1.15 var(--title-font); }
 
 /* Page headings */
-.page-intro { padding-block: 44px 56px; }
-.page-intro h1 { font-size: clamp(46px, 7.6vw, 96px); }
-/* Long titles stop before the sun: its left edge, minus the page margin. */
-.page-intro h1.long {
-  --margin: max(40px, (100vw - 1120px) / 2);
-  max-width: calc(91vw - 180px - var(--margin));
-  font-size: clamp(40px, 6vw, 76px);
-}
-.narrow h1.long { --margin: max(40px, (100vw - 680px) / 2); }
+.page-intro { padding-block: 32px 0; }
+.page-intro h1 { font-size: clamp(42px, 6.4vw, 78px); }
+/* Long titles stop before the sun. */
+.page-intro h1.long { max-width: calc(100% - 130px); font-size: clamp(34px, 4.8vw, 58px); }
 .page-body { padding-top: 40px; }
 
 /* Project page */
-.key-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-top: 32px; }
+.key-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 24px 28px; }
 .key-facts dt { color: var(--muted); font-size: 16px; }
 .key-facts dd { margin: 0; font: 800 21px/1.25 var(--title-font); }
-.key-facts { margin-block: 0; }
+.key-facts { margin-block: 32px 0; }
 .reading { display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 72px; padding-top: 64px; }
 .contents { align-self: start; display: grid; justify-items: start; gap: 2px; }
 .contents a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
@@ -167,7 +184,7 @@
 }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; }
-.prose img { width: 100%; border-radius: 24px; }
+.prose img { width: 100%; border: var(--outline); border-radius: 20px; }
 .caption { display: block; margin-top: 10px; color: var(--muted); font-size: 15px; }
 
 .neighbours {
@@ -181,8 +198,8 @@
 .neighbours strong { display: block; color: var(--action); font: 800 30px/1.15 var(--title-font); }
 
 /* Journey */
-.journey-intro { padding-block: 44px 56px; }
-.journey-intro h1 { font-size: clamp(54px, 8vw, 104px); }
+.journey-intro { padding-block: 32px 70px; }
+.journey-intro h1 { font-size: clamp(46px, 6.8vw, 84px); }
 
 /* The quick facts, as stops on a dotted path that climbs towards what comes next. */
 .trail {
@@ -232,10 +249,8 @@
 .skill-card {
   position: relative;
   padding: 28px 32px 34px;
-  border-radius: 24px;
   background: var(--band); /* dark blue, day and night */
   color: #fff;
-  box-shadow: var(--shadow);
   rotate: -2deg;
 }
 /* The pin holding the card up. */
@@ -265,17 +280,17 @@
 .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
 
 /* One moment. The sun sits behind the photos, away from the title. */
-.on-moment .sun, .on-moment .moon { right: 52%; top: 84px; }
+.on-moment .sun, .on-moment .moon { right: 51%; top: 28px; }
 .moment {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 72px;
   align-items: center;
-  padding-block: 28px 88px;
+  padding-block: 20px 70px;
 }
-.moment h1 { font-size: clamp(38px, 5.4vw, 68px); }
-.more-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px; }
-.more-photos img { width: 100%; border-radius: 22px; }
+.moment h1 { font-size: clamp(34px, 4.4vw, 54px); }
+.more-photos { display: grid; margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px; }
+.more-photos img { width: 100%; border: var(--outline); border-radius: 20px; }
 
 /* Writing */
 .post-row {
@@ -283,22 +298,24 @@
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 32px;
   align-items: center;
-  padding-block: 28px;
-  border-top: 1px solid var(--line);
+  padding: 18px;
   text-decoration: none;
 }
 .post-row.no-cover { grid-template-columns: minmax(0, 1fr); }
-.post-row img { width: 100%; border-radius: 16px; }
-.post-row .title { margin-bottom: 8px; font-size: 32px; transition: color var(--quick); }
+.post-row + .post-row { margin-top: 24px; }
+.post-row img { width: 100%; border-radius: 10px; }
+.post-row .title { margin-bottom: 8px; font-size: 27px; transition: color var(--quick); }
 .post-row:hover .title { color: var(--action); }
 .narrow { max-width: 760px; }
 
 /* Page not found */
-.missing { display: grid; justify-items: center; gap: 22px; padding-block: 40px 120px; text-align: center; }
+.missing { display: grid; justify-items: center; gap: 22px; padding-block: 40px 60px; text-align: center; }
 .missing h1 { font-size: clamp(40px, 6vw, 72px); }
 .empty-card { width: 190px; aspect-ratio: 1 / 1.2; border: 3px dashed var(--action); border-radius: 18px; rotate: -5deg; }
 
-.footer { margin-top: 96px; background: var(--sky); }
+.footer { margin-top: 96px; border-top: var(--outline); background: var(--band); color: #fff; }
+.footer .button { background: #fff; color: var(--band-ink); }
+.footer :focus-visible { outline-color: var(--sun); }
 .footer .wide {
   display: flex;
   flex-wrap: wrap;
@@ -308,8 +325,13 @@
   padding-block: 48px;
 }
 
+@media (min-width: 761px) and (max-width: 1140px) {
+  .board-top .cloud.right { display: none; }
+}
+
 @media (max-width: 1000px) {
-  .home-intro { gap: 12px; }
+  .board-top { grid-template-columns: minmax(0, 1fr); }
+  .top nav a { padding-inline: 13px; }
   .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reading { grid-template-columns: 160px minmax(0, 1fr); gap: 40px; }
   .moment { gap: 40px; }
@@ -319,28 +341,34 @@
 
 @media (max-width: 760px) {
   .wide { padding-inline: 20px; }
-  .top { gap: 10px; }
+  .top, .hero { width: calc(100% - 40px); }
+  .top { gap: 10px; height: 62px; margin-block: 14px 20px; padding-inline: 16px 8px; }
+  .menu nav a { font-size: 19px; min-height: 54px; }
   .top > nav { display: none; }
   .menu { display: block; }
   .top .name { font-size: 19px; white-space: nowrap; }
   .top .button.small { padding: 0 13px; }
-  .theme { margin-inline: 0; }
   .alias { margin-top: 6px; font-size: 20px; }
-  .sun, .moon { width: 64px; height: 64px; top: 78px; right: 24px; }
-  .on-moment .sun, .on-moment .moon { right: 24px; top: 78px; }
+  /* On phones the sun peeks out from behind the hills, away from the words. */
+  .sun, .moon, .on-moment .sun, .on-moment .moon { width: 72px; height: 72px; top: auto; right: 24px; bottom: 82px; }
   .page-intro h1.long { max-width: none; }
-  .on-home:has(.hand) :is(.sun, .moon) { top: auto; bottom: 232px; right: 12%; width: 84px; height: 84px; } /* behind the cards */
   .cloud { scale: 0.7; }
-  .home-intro, .thirds, .key-facts, .reading, .moment { grid-template-columns: minmax(0, 1fr); }
-  .home-intro { min-height: 0; padding-block: 20px 56px; }
+  .thirds, .key-facts, .reading, .moment { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-bottom: 160px; }
+  .board-top { gap: 22px; }
+  .board-top .hero { padding: 20px 20px 170px; }
+  .cloud.high { display: none; }
+  .board-top h1 { max-width: none; }
+  .cloud.right, .board-top .cloud.right { right: 30%; bottom: 84px; }
   .section { padding-top: 64px; }
-  .page-intro { padding-block: 20px 40px; }
+  .band { margin-top: 64px; padding-block: 44px 52px; }
+  .page-intro { padding-block: 20px 0; }
   .key-facts { gap: 14px; }
   .reading { gap: 0; padding-top: 36px; }
   .contents { display: none; }
   .prose { font-size: 17px; }
   .prose h2 { font-size: 28px; }
-  .journey-intro { padding-block: 20px 36px; }
+  .journey-intro { padding-block: 20px 16px; }
   .trail { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
   .trail li { margin-top: 0; padding: 0 0 26px 42px; }
   .trail li:last-child { padding-bottom: 0; }
@@ -362,12 +390,12 @@
   .skill-card .best-list { margin-top: 30px; }
   .filters { margin-top: 36px; }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .moment { gap: 32px; padding-block: 12px 56px; }
-  .post-row { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .moment { gap: 32px; padding-block: 12px 16px; }
+  .post-row { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 14px; align-items: start; }
   .post-row img { aspect-ratio: 1; object-fit: cover; }
-  .post-row .title { font-size: 22px; }
+  .post-row .title { font-size: 20px; }
   .neighbours { margin-top: 52px; }
   .neighbours strong { font-size: 24px; }
-  .missing { padding-bottom: 80px; }
+  .missing { padding-bottom: 30px; }
   .footer { margin-top: 64px; }
 }

@@ -10,7 +10,7 @@ const { moments } = Astro.props;
 const middle = (moments.length - 1) / 2;
 ---
 
-<div class="hand" style={`--gaps:${Math.max(moments.length - 1, 1)}`} role="group" aria-label={text.screenReader.cards}>
+<div class:list={['hand', moments.length < 4 && 'few']} style={`--gaps:${Math.max(moments.length - 1, 1)}`} role="group" aria-label={text.screenReader.cards}>
   {
     moments.map(({ id, data }, order) => (
       <div class="hand-card" style={`--place:${order - middle};--order:${order}`}>

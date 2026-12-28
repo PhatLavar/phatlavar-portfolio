@@ -17,9 +17,9 @@ const posts = (await getPosts()).slice(0, 3);
 ---
 
 <Base description={site.intro} sky="on-home">
-  <div class="hero">
-    <Sky highCloud />
-    <div class="wide home-intro">
+  <div class:list={['wide', 'board-top', moments.length === 0 && 'alone']}>
+    <div class="hero">
+      <Sky highCloud />
       <div class="stack intro">
         <div>
           <h1 lang="vi">{site.name}</h1>
@@ -34,8 +34,8 @@ const posts = (await getPosts()).slice(0, 3);
           <a class="button outline" href={url('/journey/')}>{words.journeyButton}</a>
         </div>
       </div>
-      {moments.length > 0 && <Hand moments={moments} />}
     </div>
+    {moments.length > 0 && <div class="table panel"><Hand moments={moments} /></div>}
   </div>
 
   {
@@ -51,13 +51,15 @@ const posts = (await getPosts()).slice(0, 3);
     )
   }
 
-  <section class="wide section">
+  <section class="band">
+    <div class="wide">
     <div class="section-title">
       <h2 class="large">{words.factsTitle}</h2>
       <a class="text-link underline" href={url('/journey/')}>{words.factsLink}</a>
     </div>
     <div class="thirds">
-      {words.facts.map((fact) => <div class="fact"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
+      {words.facts.map((fact) => <div class="fact panel"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
+    </div>
     </div>
   </section>
 

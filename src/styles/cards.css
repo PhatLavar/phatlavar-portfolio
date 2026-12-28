@@ -6,10 +6,10 @@
   display: flex;
   flex-direction: column;
   padding: 9px;
-  border: 1px solid var(--line);
+  border: var(--outline);
   border-radius: 16px;
   background: var(--card);
-  box-shadow: var(--shadow);
+  box-shadow: 4px 4px 0 var(--drop), 0 0 16px var(--glow);
 }
 .face img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
 .face b { margin: auto 4px; font: 600 15px/1.25 var(--text-font); }
@@ -39,7 +39,8 @@
 @keyframes shine { from { opacity: 1; translate: 100% 0; } to { opacity: 1; translate: -100% 0; } }
 
 /* The hand of cards on Home. --place counts from the middle card. Fewer cards sit further apart. */
-.hand { --size: min(218px, 17vw); --reach: 1.64; --spread: min(0.85, var(--reach) / var(--gaps)); position: relative; height: 440px; perspective: 1100px; }
+.hand { --size: min(186px, 35cqw); --reach: 1.4; --spread: min(0.85, var(--reach) / var(--gaps)); position: relative; height: 340px; perspective: 1100px; }
+.hand.few { --size: min(236px, 42cqw); height: 400px; } /* larger, so the panel never looks empty */
 .hand-card {
   position: absolute;
   left: 50%;
@@ -74,15 +75,14 @@
 .hand-card.open .turn { translate: 0 -22px; rotate: calc(var(--place) * -7deg); scale: 1.12; transform: rotateY(180deg); }
 .hand-card .back {
   gap: 10px;
-  padding: 20px;
-  border-color: var(--action);
+  padding: 16px;
   background: var(--action);
   color: var(--on-action);
   transform: rotateY(180deg);
 }
 .hand-card.open:has(button:focus-visible) .back { outline: 3px solid var(--action); outline-offset: 3px; }
-.back strong { font: 800 22px/1.1 var(--title-font); }
-.back p { font-size: 15px; line-height: 1.5; }
+.back strong { font: 800 19px/1.15 var(--title-font); }
+.back p { font-size: 14px; line-height: 1.45; }
 .back a { display: flex; align-items: center; align-self: flex-start; min-height: 44px; margin-top: auto; font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
 .back a:focus-visible { outline-color: currentColor; outline-offset: 0; }
 
@@ -105,8 +105,9 @@
 .moment-card small { margin: 2px 4px auto; color: var(--muted); font-size: 14px; }
 
 /* Project cards */
-.project-card { display: flex; flex-direction: column; gap: 12px; text-decoration: none; }
-.picture { position: relative; display: block; overflow: hidden; border-radius: 20px; }
+.project-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 22px; text-decoration: none; }
+.project-card > :not(.picture) { margin-inline: 8px; }
+.picture { position: relative; display: block; overflow: hidden; border-radius: 10px; }
 .picture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .project-card .title { margin-top: 6px; font-size: 30px; transition: color var(--quick); }
 .project-card:hover .title { color: var(--action); }
@@ -119,28 +120,27 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
   gap: 48px;
   align-items: center;
-  padding: 48px;
-  border-radius: 28px;
+  padding: 44px;
   background: var(--band);
   color: #fff;
 }
 .pinned p { color: #d9ecff; }
 .pinned .details { font-size: 15px; }
-.pinned .button { border-color: #fff; background: #fff; color: var(--band-ink); }
-.pinned .button:hover { border-color: var(--sun); background: var(--sun); color: #0b2540; }
+.pinned .button { background: #fff; color: var(--band-ink); }
 .pinned :focus-visible { outline-color: var(--sun); }
-.cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; }
-.cover.main { margin-top: -20px; position: relative; }
+.cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.cover.main { overflow: hidden; margin-top: 32px; }
+.cover.main img { border-radius: 0; }
 
 /* Photos on a moment's own page */
 .pile { position: relative; }
 .pile.two { padding: 0 14% 60px 0; }
 .pile .photo {
   padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
+  border: var(--outline);
+  border-radius: 20px;
   background: var(--card);
-  box-shadow: var(--shadow);
+  box-shadow: 6px 6px 0 var(--drop), 0 0 22px var(--glow);
   rotate: -3deg;
   animation: drop var(--enter) var(--ease) backwards;
 }
@@ -155,15 +155,16 @@
 }
 
 @media (max-width: 760px) {
-  .hand { --size: min(140px, 36vw); --reach: 1.4; height: 264px; }
-  .hand-card { top: 44px; }
+  .hand { --size: min(150px, 38cqw); --reach: 1.3; height: 244px; }
+  .hand.few { --size: 42cqw; height: 262px; }
+  .hand-card { top: 38px; }
   .hand .face { padding: 7px; border-radius: 12px; }
   .hand .face b { font-size: 13px; }
   .hand .face.back { gap: 6px; padding: 13px; }
   .back strong { font-size: 17px; }
   .back p, .back a { font-size: 13px; line-height: 1.35; }
   .pinned, .pairs, .projects { grid-template-columns: minmax(0, 1fr); }
-  .pinned { gap: 28px; padding: 28px 20px; border-radius: 22px; }
+  .pinned { gap: 28px; padding: 26px 20px; }
   .moment-card { aspect-ratio: 1 / 1.42; }
   .moment-card b { font-size: 14px; }
 }

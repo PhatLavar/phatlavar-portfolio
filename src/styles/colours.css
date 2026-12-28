@@ -13,7 +13,14 @@
   --line: #a9cdea;
   --band: #0b3b70; /* the pinned project and code blocks */
   --band-ink: #0b3b70;
-  --shadow: 0 14px 26px -12px rgb(11 37 64 / 0.38);
+  /* The game look: outlines, solid shadows and the hills. All reuse colours from above. */
+  --edge: #0b2540;
+  --drop: #0b2540;
+  --glow: rgb(140 203 255 / 0); /* night only */
+  --outline: 2.5px solid var(--edge);
+  --hill-far: #a9cdea;
+  --hill-mid: #8ccbff;
+  --hill-near: #0b5cad;
 }
 
 [data-theme='night'] {
@@ -28,6 +35,12 @@
   --muted: #a9c6e2;
   --line: #2f5680;
   --band: #123a66;
+  --edge: #8ccbff;
+  --drop: #2f5680;
+  --glow: rgb(140 203 255 / 0.3);
+  --hill-far: #2f5680;
+  --hill-mid: #123a66;
+  --hill-near: #0a1b30;
 }
 
 /* Telling the browser these are colours lets it fade them, even inside the sky gradient. */
@@ -40,6 +53,12 @@
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
 @property --muted { syntax: '<color>'; inherits: true; initial-value: #3f5f7d; }
 @property --line { syntax: '<color>'; inherits: true; initial-value: #a9cdea; }
+@property --edge { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
+@property --drop { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: rgb(140 203 255 / 0); }
+@property --hill-far { syntax: '<color>'; inherits: true; initial-value: #a9cdea; }
+@property --hill-mid { syntax: '<color>'; inherits: true; initial-value: #8ccbff; }
+@property --hill-near { syntax: '<color>'; inherits: true; initial-value: #0b5cad; }
 @property --band { syntax: '<color>'; inherits: true; initial-value: #0b3b70; }
 
 /*
@@ -50,5 +69,6 @@
   --fade: var(--dusk) ease-in-out;
   --swap: calc(var(--dusk) * 0.2) ease-in-out calc(var(--dusk) * 0.38);
   transition: --page var(--fade), --card var(--fade), --sky var(--fade), --cloud var(--fade), --line var(--fade),
-    --band var(--fade), --action var(--swap), --on-action var(--swap), --ink var(--swap), --muted var(--swap);
+    --band var(--fade), --edge var(--fade), --drop var(--fade), --glow var(--fade), --hill-far var(--fade),
+    --hill-mid var(--fade), --hill-near var(--fade), --action var(--swap), --on-action var(--swap), --ink var(--swap), --muted var(--swap);
 }

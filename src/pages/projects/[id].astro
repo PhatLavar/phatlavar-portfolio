@@ -46,8 +46,8 @@ const buttons = (['demo', 'github', 'report'] as const).flatMap((kind) => links[
   </div>
 
   <div class="wide">
-    <div class="cover main"><Picture image={cover} shape="wide" sizes="(max-width: 1200px) 100vw, 1120px" first /></div>
-    <dl class="key-facts">
+    <div class="cover main panel"><Picture image={cover} shape="wide" sizes="(max-width: 1200px) 100vw, 1120px" first /></div>
+    <dl class="key-facts panel">
       <div><dt>{words.role}</dt><dd>{role}</dd></div>
       <div><dt>{words.when}</dt><dd>{period(date, endDate)}</dd></div>
       <div><dt>{words.tags}</dt><dd>{tags.join(', ')}</dd></div>

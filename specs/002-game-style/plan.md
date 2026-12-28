@@ -1,0 +1,44 @@
+# Plan: Game-Style Redesign
+
+**Date**: 2026-12-29 | **Replaces**: the visual design in [001](../001-portfolio-structure/plan.md).
+Its content, addresses and technical decisions still apply.
+
+## Goal
+
+A cyber, slightly cartoon, game-like look that stays simple and modern. The site is still a portfolio:
+visitors should find who the owner is, the best projects and contact links as quickly as before.
+
+## Decisions made by the owner
+
+| Topic | Choice |
+|---|---|
+| Home layout | A board of panels at the top, full-width sections below |
+| Panels, cards, buttons | Rounded corners, dark outline, solid offset shadow |
+| Neon | Night only, in the existing light blue |
+| Scene | Blue game-map hills with a dotted path and a flag. The sun, moon and clouds stay |
+| Title font | Squared and techy, with Vietnamese letters. Tektur was picked to fit this |
+| Scope | Every page. Only Home gets a new layout |
+| Colours | Unchanged. New parts only reuse colours the site already had |
+
+## What the references gave us
+
+Only general ideas were used. No artwork, icons, text or code was copied.
+
+| Reference | Idea used | Not used |
+|---|---|---|
+| dumbhacks.org | Outlines, solid shadows, squared titles, coloured bands | Its fonts, yellow and black colours, wording |
+| Downloaded template | Icon menu, panels with gaps between them, a scene as the main picture | Its drawings, icons, green and orange colours |
+
+The hills, flag and menu icons are drawn for this site in `Sky.astro` and `Icon.astro`.
+
+## Neon and the constitution
+
+Principle III rules out *excessive* neon. The glow stays inside that rule: it appears at night only, in
+one colour, on edges only. It never sits behind text, pulses or loops.
+
+## Checks
+
+- Words stay clear of the sun, the moon and the hills at every tested width
+- Accessibility (WCAG 2.2 AA) in day and night, on phone, tablet and desktop
+- At most 10 KB of JavaScript and 20 KB of CSS per page, compressed
+- Nothing moves with reduced motion

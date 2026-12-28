@@ -1,5 +1,5 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/tektur/wght.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
@@ -11,6 +11,7 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { hasResume, site, text } from '../lib/data';
 import { getPosts, url } from '../lib/entries';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title?: string;
@@ -30,11 +31,12 @@ const preview = image
   : url('/social.png');
 const address = new URL(Astro.url.pathname, Astro.site);
 
-const menu = [
-  { name: text.menu.projects, href: url('/projects/'), current: section === 'projects' },
-  { name: text.menu.journey, href: url('/journey/'), current: section === 'journey' },
-  ...((await getPosts()).length ? [{ name: text.menu.writing, href: url('/writing/'), current: section === 'writing' }] : []),
-  ...(hasResume ? [{ name: text.menu.resume, href: url('/files/resume.pdf'), current: false }] : []),
+type Icons = 'projects' | 'journey' | 'writing' | 'resume';
+const menu: { icon: Icons; name: string; href: string; current: boolean }[] = [
+  { icon: 'projects', name: text.menu.projects, href: url('/projects/'), current: section === 'projects' },
+  { icon: 'journey', name: text.menu.journey, href: url('/journey/'), current: section === 'journey' },
+  ...((await getPosts()).length ? [{ icon: 'writing' as const, name: text.menu.writing, href: url('/writing/'), current: section === 'writing' }] : []),
+  ...(hasResume ? [{ icon: 'resume' as const, name: text.menu.resume, href: url('/files/resume.pdf'), current: false }] : []),
 ];
 ---
 
@@ -67,10 +69,10 @@ const menu = [
   </head>
   <body class={sky}>
     <a class="button skip" href="#content">{text.screenReader.skip}</a>
-    <header class="wide top">
+    <header class="top panel">
       <a class="name" href={url('/')}>{site.nickname}</a>
       <nav aria-label={text.screenReader.menu}>
-        {menu.map((item) => <a class="underline" href={item.href} aria-current={item.current ? 'true' : undefined}>{item.name}</a>)}
+        {menu.map((item) => <a href={item.href} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
       </nav>
       <button type="button" class="theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg>
@@ -80,7 +82,7 @@ const menu = [
       <details class="menu">
         <summary class="button small">{text.menu.open}</summary>
         <nav aria-label={text.screenReader.menu}>
-          {menu.map((item) => <a class="underline" href={item.href} aria-current={item.current ? 'true' : undefined}>{item.name}</a>)}
+          {menu.map((item) => <a href={item.href} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
         </nav>
       </details>
     </header>

@@ -150,10 +150,10 @@ test('a moment shows every photo, square and not stretched', async ({ page }) =>
   }
 });
 
-test('words at the top of a page stay clear of the sun and moon', async ({ page }) => {
+test('words at the top of a page stay clear of the sun, moon and hills', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   const { width, height } = page.viewportSize()!;
-  const widths = { 375: [375, 480, 700], 820: [820, 880, 1000], 1280: [1100, 1280, 1920] }[width]!;
+  const widths = { 375: [375, 480, 700], 820: [820, 880, 1000], 1280: [1040, 1100, 1280, 1920] }[width]!;
   for (const path of ['', 'projects/', 'projects/project-0/', 'journey/', 'journey/moment-1/', 'writing/post-0/']) for (const size of widths) {
     await page.setViewportSize({ width: size, height });
     await page.goto(path);
@@ -162,11 +162,17 @@ test('words at the top of a page stay clear of the sun and moon', async ({ page 
       const title = hero.querySelector('h1')!;
       if (hero.querySelector('.long, .moment')) title.append(' with quite a few more words to make it long');
       const moon = hero.querySelector('.moon')!.getBoundingClientRect();
+      const hills = [...hero.querySelectorAll<SVGPathElement>('.hill, .flag')];
+      const onHill = (line: DOMRect) => hills.some((hill) => {
+        const toHill = hill.getScreenCTM()!.inverse();
+        for (let x = line.left; x <= line.right; x += 8) if (hill.isPointInFill(new DOMPoint(x, line.bottom).matrixTransform(toHill))) return true;
+        return false;
+      });
       return [...hero.querySelectorAll('h1, p, strong, a')].filter((element) => {
         if (element.closest('.hand')) return false;
         const range = document.createRange();
         range.selectNodeContents(element);
-        return [...range.getClientRects()].some((line) => line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom);
+        return [...range.getClientRects()].some((line) => onHill(line) || (line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom));
       }).map((element) => element.textContent);
     });
     expect(touching, `${path || 'home'} at ${size}px`).toEqual([]);
