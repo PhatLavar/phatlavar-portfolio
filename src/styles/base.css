@@ -29,6 +29,7 @@ body {
 
 ::selection { background: var(--sun); color: #0b2540; }
 :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+main:focus-visible { outline: none; } /* only a landing place for the skip link */
 [hidden] { display: none !important; }
 
 h1, h2, h3 {

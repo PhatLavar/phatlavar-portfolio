@@ -29,7 +29,7 @@ for (const theme of ['day', 'night'] as const) {
 
 test('Home shows who and how to explore without scrolling', async ({ page }) => {
   await page.goto('');
-  for (const item of [page.locator('h1'), page.getByText('I test this site.'), page.getByText('Web · AI · Games'), page.locator('.start-menu').getByRole('link', { name: 'Projects' })]) {
+  for (const item of [page.locator('h1'), page.getByText('I test this site.'), page.getByText('Web · AI · Games'), page.locator('.start-menu').getByRole('link', { name: 'Contact me' })]) {
     await expect(item).toBeInViewport({ ratio: 1 });
   }
 });
@@ -51,13 +51,26 @@ test('the name on Home never breaks in the middle of a word', async ({ page }) =
   }
 });
 
-test('Home follows the chosen order, and the start menu matches the main menu', async ({ page }) => {
+test('Home follows the chosen order', async ({ page }) => {
   await page.goto('');
   await expect(page.locator('main h2')).toHaveText(['At a glance', 'Works with', 'Things I built', 'Latest writing']);
-  await expect(page.locator('.start-menu a')).toHaveText(['Projects', 'Journey', 'Writing', 'Resume']);
   await page.goto('journey/');
   await expect(page.getByText('Works with')).toHaveCount(0);
   await expect(page.locator('.fact')).toHaveCount(3);
+});
+
+test('Contact me goes down to Say hello, and Get my CV opens the file in a new tab', async ({ page }) => {
+  await page.goto('');
+  const rows = page.locator('.start-menu a');
+  await expect(rows).toHaveText(['Contact me', 'Get my CV']);
+  await rows.first().click();
+  await expect(page.getByRole('heading', { name: 'Say hello' })).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.footer').getByRole('link', { name: 'LinkedIn' })).toBeInViewport({ ratio: 1 });
+  await expect(rows.last()).toHaveAttribute('href', '/phatlavar-portfolio/files/resume.pdf');
+  const everyResumeLink = await page.locator('a[href$="resume.pdf"]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).target));
+  expect(new Set(everyResumeLink)).toEqual(new Set(['_blank']));
+  const file = await page.request.get('files/resume.pdf');
+  expect(file.headers()['content-type']).toContain('application/pdf');
 });
 
 test('the tiles on Home lead to the newest project, post and moment', async ({ page }) => {
@@ -201,6 +214,7 @@ test('the first Tab press offers to skip the menu', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeInViewport();
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('main')).toHaveCSS('outline-style', 'none'); // no line around the whole page
 });
 
 test('nothing moves with reduced motion', async ({ page }) => {

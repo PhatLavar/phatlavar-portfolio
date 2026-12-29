@@ -32,7 +32,8 @@ data/
 | `content/writing/` | Writing list, and a page at `/writing/<folder-name>` |
 
 The resume will be a single file at `public/files/resume.pdf`. Replace it to update it. Once it's there,
-links to it appear in the menu and on your photo.
+links to it appear in the menu, on your photo and under your name. It opens in a new tab, where it can be
+downloaded.
 
 Your photo on Home goes in `data/`, such as `data/photo.webp`. Then fill in `photo` in `data/site.yaml`.
 Until then, a simple drawn figure shows instead.

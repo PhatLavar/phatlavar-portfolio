@@ -64,7 +64,7 @@ const menu = (await getMenu()).map((item) => ({ ...item, current: item.icon === 
     <header class="top panel">
       <a class="name" href={url('/')}>{site.nickname}</a>
       <nav aria-label={text.screenReader.menu}>
-        {menu.map((item) => <a href={item.href} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
+        {menu.map((item) => <a href={item.href} target={item.icon === 'resume' ? '_blank' : undefined} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
       </nav>
       <button type="button" class="theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path></svg>
@@ -74,14 +74,14 @@ const menu = (await getMenu()).map((item) => ({ ...item, current: item.icon === 
       <details class="menu">
         <summary class="button small">{text.menu.open}</summary>
         <nav aria-label={text.screenReader.menu}>
-          {menu.map((item) => <a href={item.href} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
+          {menu.map((item) => <a href={item.href} target={item.icon === 'resume' ? '_blank' : undefined} aria-current={item.current ? 'true' : undefined}><Icon name={item.icon} />{item.name}</a>)}
         </nav>
       </details>
     </header>
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer class="footer">
+    <footer class="footer" id="contact">
       <div class="wide">
         <h2 class="large">{text.footer.title}</h2>
         <div class="row">

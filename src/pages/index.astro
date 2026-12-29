@@ -7,8 +7,8 @@ import Skills from '../components/Skills.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Base from '../layouts/Base.astro';
-import { site, text } from '../lib/data';
-import { getMenu, getMoments, getPosts, getProjects, url } from '../lib/entries';
+import { hasResume, label, site, text } from '../lib/data';
+import { getMoments, getPosts, getProjects, url } from '../lib/entries';
 
 const words = text.home;
 const projects = await getProjects();
@@ -16,7 +16,6 @@ const pinned = projects.find((project) => project.data.special);
 const featured = projects.filter((project) => project.data.featured && project !== pinned).slice(0, 2);
 const moments = await getMoments();
 const posts = (await getPosts()).slice(0, 3);
-const menu = await getMenu();
 ---
 
 <Base description={site.intro}>
@@ -31,9 +30,11 @@ const menu = await getMenu();
           <p class="lead">{site.intro}</p>
           <p class="muted">{site.tagline}</p>
         </div>
-        <nav class="start-menu" aria-label={text.screenReader.start}>
-          {menu.map((item) => <a href={item.href}><Icon name={item.icon} />{item.name}</a>)}
-        </nav>
+        <div class="start-menu">
+          <a href="#contact"><Icon name="contact" />{words.contactButton}</a>
+          {hasResume && <a href={url('/files/resume.pdf')} target="_blank"><Icon name="resume" />{words.cvButton}</a>}
+          {!hasResume && import.meta.env.DEV && <span><Icon name="resume" />{words.cvButton}<span class="draft">{label('draft')}</span></span>}
+        </div>
       </div>
     </div>
     <HomeTiles projects={projects} posts={posts} moments={moments} />

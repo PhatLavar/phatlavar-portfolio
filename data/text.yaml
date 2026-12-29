@@ -13,6 +13,8 @@ menu:
 home:
   # Your name and intro come from site.yaml
   alias: "a.k.a." # before your nickname
+  contactButton: "Contact me" # goes down to "Say hello"
+  cvButton: "Get my CV" # opens public/files/resume.pdf in a new tab. Hidden on the live site until that file exists
   # The four tiles beside your name
   aboutMe: "About me"
   latestProject: "Latest project"
@@ -93,5 +95,4 @@ labels:
 screenReader:
   skip: "Skip to content"
   menu: "Main"
-  start: "Start here"
   filters: "Filter moments"

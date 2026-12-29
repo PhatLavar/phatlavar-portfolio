@@ -18,7 +18,7 @@ visitors should find who the owner is, the best projects and contact links as qu
 | Neon | Night only, in the existing light blue |
 | Scenery | None. Hills, sun, moon, clouds and the Journey path were tried and dropped: the owner wants a layout arranged like a game menu, not game graphics. The icons, the pushpin and the card's tilt stay |
 | Top box | Flat light blue with faint dots |
-| Name box | A start-menu list of pages instead of two buttons |
+| Name box | A start-menu list with Contact me and Get my CV. It doesn't repeat the pages in the main menu |
 | Home order | Name and tiles, At a glance, Works with (moved from Journey), Things I built, Latest writing |
 | Title font | Squared and techy, with Vietnamese letters. Tektur was picked to fit this |
 | Scope | Every page. Only Home gets a new layout |

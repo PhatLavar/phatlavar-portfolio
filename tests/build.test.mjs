@@ -43,6 +43,7 @@ test('empty sections and a missing resume disappear', () => {
     const html = page(empty, path);
     assert.ok(!html.includes('/writing/') && !html.includes('resume.pdf'), path);
   }
+  assert.ok(!page(empty, '').includes('Get my CV') && page(empty, '').includes('Contact me'));
   assert.ok(!page(empty, '').includes('Latest moment') && !page(empty, '').includes('Latest writing'));
   assert.ok(page(empty, '').includes('class="figure"') && !page(full, '').includes('class="figure"')); // a drawing until there is a photo
   assert.ok(!page(empty, 'journey/').includes('data-show'));

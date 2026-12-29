@@ -13,7 +13,7 @@ interface Props {
 const [project, post, moment] = [newest(Astro.props.projects), newest(Astro.props.posts), newest(Astro.props.moments)];
 const words = text.home;
 const photo = await getOwnerPhoto();
-const links = [...(hasResume ? [{ label: text.menu.resume, url: url('/files/resume.pdf') }] : []), ...site.links];
+const links = [...(hasResume ? [{ label: text.menu.resume, url: url('/files/resume.pdf'), newTab: true }] : []), ...site.links.map((link) => ({ ...link, newTab: false }))];
 
 const latest = [
   project && {
@@ -43,7 +43,7 @@ const latest = [
         </svg>
       )}
       <div class="tile-links">
-        {links.map((link, order) => <a class:list={['button small', order > 0 && 'outline']} href={link.url}>{link.label}</a>)}
+        {links.map((link, order) => <a class:list={['button small', order > 0 && 'outline']} href={link.url} target={link.newTab ? '_blank' : undefined}>{link.label}</a>)}
       </div>
     </div>
   </div>

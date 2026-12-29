@@ -105,7 +105,7 @@ export const dataSchemas = {
   text: z.strictObject({
     menu: wordsFor(['projects', 'journey', 'writing', 'resume', 'open', 'night', 'day']),
     home: wordsFor([
-      'alias', 'aboutMe', 'latestProject', 'latestWriting', 'latestMoment', 'projectsTitle', 'projectsLink', 'storyButton',
+      'alias', 'contactButton', 'cvButton', 'aboutMe', 'latestProject', 'latestWriting', 'latestMoment', 'projectsTitle', 'projectsLink', 'storyButton',
       'factsTitle', 'factsLink', 'skillsTitle', 'writingTitle', 'writingLink',
     ]).extend({ facts: z.array(z.strictObject({ title: words, text: words })) }),
     projects: wordsFor(['title', 'intro']),
@@ -116,6 +116,6 @@ export const dataSchemas = {
     notFound: wordsFor(['title', 'text', 'button']),
     footer: wordsFor(['title']),
     labels: wordsFor([...projectCategories, ...momentCategories, ...postTypes, 'draft', 'to', 'now']),
-    screenReader: wordsFor(['skip', 'menu', 'start', 'filters']),
+    screenReader: wordsFor(['skip', 'menu', 'filters']),
   }),
 };
