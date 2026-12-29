@@ -12,8 +12,6 @@ menu:
 
 home:
   # Your name and intro come from site.yaml
-  projectsButton: "See my projects"
-  journeyButton: "My journey"
   alias: "a.k.a." # before your nickname
   # The four tiles beside your name
   aboutMe: "About me"
@@ -25,13 +23,14 @@ home:
   storyButton: "Read the story" # on the big pinned project, here and on Projects
   factsTitle: "At a glance"
   factsLink: "See the whole journey"
-  facts: # also the path at the top of Journey, where the last one is the sun: what comes next
+  facts: # also at the top of Journey
     - title: "Computer Science"
       text: "4th year at HCMUT, Ho Chi Minh City"
     - title: "AI Developer Intern"
       text: "FPT Software, June to September 2026"
     - title: "Learning next"
       text: "AI agents and games"
+  skillsTitle: "Works with"
   writingTitle: "Latest writing" # appears after your first post
   writingLink: "See all writing"
 
@@ -53,7 +52,6 @@ project:
 journey:
   title: "Journey"
   intro: "Work, study, big days and a lot of cards, all in one place."
-  skillsTitle: "Works with"
   all: "All" # the filter that shows everything
 
 moment:
@@ -95,4 +93,5 @@ labels:
 screenReader:
   skip: "Skip to content"
   menu: "Main"
+  start: "Start here"
   filters: "Filter moments"

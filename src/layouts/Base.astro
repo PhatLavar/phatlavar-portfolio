@@ -9,8 +9,8 @@ import '../styles/layout.css';
 import '../styles/cards.css';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { hasResume, site, text } from '../lib/data';
-import { getPosts, url } from '../lib/entries';
+import { site, text } from '../lib/data';
+import { getMenu, url } from '../lib/entries';
 import Icon from '../components/Icon.astro';
 
 interface Props {
@@ -19,11 +19,9 @@ interface Props {
   /** The entry's main image, used when a link to the page is shared. */
   image?: ImageMetadata;
   section?: 'projects' | 'journey' | 'writing';
-  /** Which sky layout to use. */
-  sky?: 'on-home' | 'on-moment';
   hideFromSearch?: boolean;
 }
-const { title, description, image, section, sky, hideFromSearch = false } = Astro.props;
+const { title, description, image, section, hideFromSearch = false } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} (${site.nickname}) | ${site.tagline}`;
 const preview = image
@@ -31,13 +29,7 @@ const preview = image
   : url('/social.png');
 const address = new URL(Astro.url.pathname, Astro.site);
 
-type Icons = 'projects' | 'journey' | 'writing' | 'resume';
-const menu: { icon: Icons; name: string; href: string; current: boolean }[] = [
-  { icon: 'projects', name: text.menu.projects, href: url('/projects/'), current: section === 'projects' },
-  { icon: 'journey', name: text.menu.journey, href: url('/journey/'), current: section === 'journey' },
-  ...((await getPosts()).length ? [{ icon: 'writing' as const, name: text.menu.writing, href: url('/writing/'), current: section === 'writing' }] : []),
-  ...(hasResume ? [{ icon: 'resume' as const, name: text.menu.resume, href: url('/files/resume.pdf'), current: false }] : []),
-];
+const menu = (await getMenu()).map((item) => ({ ...item, current: item.icon === section }));
 ---
 
 <!doctype html>
@@ -67,7 +59,7 @@ const menu: { icon: Icons; name: string; href: string; current: boolean }[] = [
       })();
     </script>
   </head>
-  <body class={sky}>
+  <body>
     <a class="button skip" href="#content">{text.screenReader.skip}</a>
     <header class="top panel">
       <a class="name" href={url('/')}>{site.nickname}</a>

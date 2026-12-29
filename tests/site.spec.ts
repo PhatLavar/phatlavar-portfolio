@@ -19,7 +19,7 @@ for (const theme of ['day', 'night'] as const) {
       expect(violations.map((item) => `${item.id}: ${item.nodes[0].html} ${item.nodes[0].failureSummary}`)).toEqual([]);
       const wide = await page.evaluate(() => {
         window.scrollTo(500, 0);
-        return window.scrollX || [...document.querySelectorAll('main *, header *, footer *')].filter((el) => !el.closest('.sky, pre, .menu') && el.getBoundingClientRect().right > innerWidth + 1).length;
+        return window.scrollX || [...document.querySelectorAll('main *, header *, footer *')].filter((el) => !el.closest('pre, .menu') && el.getBoundingClientRect().right > innerWidth + 1).length;
       });
       expect(wide).toBe(0);
       expect(errors).toEqual([]);
@@ -29,7 +29,7 @@ for (const theme of ['day', 'night'] as const) {
 
 test('Home shows who and how to explore without scrolling', async ({ page }) => {
   await page.goto('');
-  for (const item of [page.locator('h1'), page.getByText('I test this site.'), page.getByText('Web · AI · Games'), page.getByRole('link', { name: 'See my projects' })]) {
+  for (const item of [page.locator('h1'), page.getByText('I test this site.'), page.getByText('Web · AI · Games'), page.locator('.start-menu').getByRole('link', { name: 'Projects' })]) {
     await expect(item).toBeInViewport({ ratio: 1 });
   }
 });
@@ -49,6 +49,15 @@ test('the name on Home never breaks in the middle of a word', async ({ page }) =
     });
     expect(broken, `${width}px`).toEqual([]);
   }
+});
+
+test('Home follows the chosen order, and the start menu matches the main menu', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('main h2')).toHaveText(['At a glance', 'Works with', 'Things I built', 'Latest writing']);
+  await expect(page.locator('.start-menu a')).toHaveText(['Projects', 'Journey', 'Writing', 'Resume']);
+  await page.goto('journey/');
+  await expect(page.getByText('Works with')).toHaveCount(0);
+  await expect(page.locator('.fact')).toHaveCount(3);
 });
 
 test('the tiles on Home lead to the newest project, post and moment', async ({ page }) => {
@@ -93,7 +102,7 @@ test('the resume and contact links on the photo appear with a mouse, the keyboar
   await expect.poll(shown).toBe(true);
 });
 
-test('day turns to night smoothly: the sky, page and moon move together', async ({ page }) => {
+test('day turns to night smoothly, with the colours moving together', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('');
   await page.waitForTimeout(2200);
@@ -183,34 +192,6 @@ test('a moment shows every photo, square and not stretched', async ({ page }) =>
     const [ratio, natural] = await photo.evaluate((img: HTMLImageElement) => [img.offsetWidth / img.offsetHeight, img.naturalWidth / img.naturalHeight]);
     expect(ratio).toBeCloseTo(1, 1);
     expect(natural).toBeCloseTo(1, 1);
-  }
-});
-
-test('words at the top of a page stay clear of the sun, moon and hills', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  const { width, height } = page.viewportSize()!;
-  const widths = { 375: [375, 480, 700], 820: [820, 880, 1000], 1280: [1040, 1100, 1280, 1920] }[width]!;
-  for (const path of ['', 'projects/', 'projects/project-0/', 'journey/', 'journey/moment-1/', 'writing/post-0/']) for (const size of widths) {
-    await page.setViewportSize({ width: size, height });
-    await page.goto(path);
-    const touching = await page.evaluate(() => {
-      const hero = document.querySelector('.hero')!;
-      const title = hero.querySelector('h1')!;
-      if (hero.querySelector('.long, .moment')) title.append(' with quite a few more words to make it long');
-      const moon = hero.querySelector('.moon')!.getBoundingClientRect();
-      const hills = [...hero.querySelectorAll<SVGPathElement>('.hill, .flag')];
-      const onHill = (line: DOMRect) => hills.some((hill) => {
-        const toHill = hill.getScreenCTM()!.inverse();
-        for (let x = line.left; x <= line.right; x += 8) if (hill.isPointInFill(new DOMPoint(x, line.bottom).matrixTransform(toHill))) return true;
-        return false;
-      });
-      return [...hero.querySelectorAll('h1, p, strong, a')].filter((element) => {
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        return [...range.getClientRects()].some((line) => onHill(line) || (line.right > moon.left && line.left < moon.right && line.bottom > moon.top && line.top < moon.bottom));
-      }).map((element) => element.textContent);
-    });
-    expect(touching, `${path || 'home'} at ${size}px`).toEqual([]);
   }
 });
 

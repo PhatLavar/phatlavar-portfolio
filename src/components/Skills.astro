@@ -1,0 +1,32 @@
+---
+// "Works with" on Home. The first group is the big card, the rest are rows beside it.
+import { skills, text } from '../lib/data';
+
+const [main, ...others] = skills;
+const rest = main?.items.filter((item) => !main.best.includes(item)) ?? [];
+---
+
+{main && (
+  <section class="wide section">
+    <div class="section-title"><h2 class="large">{text.home.skillsTitle}</h2></div>
+    <div class="skill-set">
+      <div class="skill-card panel">
+        <h3>{main.group}</h3>
+        {main.best.length > 0 && <ul class="best-list">{main.best.map((item) => <li><strong>{item}</strong></li>)}</ul>}
+        {rest.length > 0 && <ul>{rest.map((item) => <li>{item}</li>)}</ul>}
+        <svg class="pin" viewBox="0 0 44 56" aria-hidden="true">
+          <path class="pin-shadow" d="M22 50L38 41"></path>
+          <path class="pin-needle" d="M22 28V50"></path>
+          <path d="M15 7h14l2 13H13z"></path>
+          <rect x="11" y="2" width="22" height="7" rx="3.5"></rect>
+          <rect x="7" y="19" width="30" height="8" rx="4"></rect>
+        </svg>
+      </div>
+      {others.length > 0 && (
+        <dl class="skill-rows">
+          {others.map((skill) => <div class:list={{ mixed: skill.best.length > 0 }}><dt>{skill.group}</dt><dd>{skill.items.map((item, i) => <><span>{skill.best.includes(item) ? <strong>{item}</strong> : item}{i < skill.items.length - 1 && ','}</span>{' '}</>)}</dd></div>)}
+        </dl>
+      )}
+    </div>
+  </section>
+)}

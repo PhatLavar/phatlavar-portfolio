@@ -1,7 +1,6 @@
 ---
 import PinnedProject from '../../components/PinnedProject.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import Sky from '../../components/Sky.astro';
 import Base from '../../layouts/Base.astro';
 import { text } from '../../lib/data';
 import { getProjects } from '../../lib/entries';
@@ -14,7 +13,6 @@ const others = projects.filter((project) => project !== pinned);
 
 <Base title={words.title} description={words.intro} section="projects">
   <div class="hero">
-    <Sky />
     <div class="wide page-intro stack intro">
       <h1>{words.title}</h1>
       <p class="lead">{words.intro}</p>

@@ -1,0 +1,8 @@
+---
+// The quick facts, on Home and at the top of Journey.
+import { text } from '../lib/data';
+---
+
+<div class="thirds">
+  {text.home.facts.map((fact) => <div class="fact panel"><strong>{fact.title}</strong><p class="muted">{fact.text}</p></div>)}
+</div>

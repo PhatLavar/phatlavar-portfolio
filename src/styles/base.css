@@ -1,6 +1,8 @@
 /* Text, links and buttons. */
 :root {
-  --gap: 24px; /* the space between boxes, the same everywhere */
+  --gap: 24px; /* between boxes in one group */
+  --block: 48px; /* between the menu, the top box and what follows */
+  --space: 128px; /* between sections */
   --title-font: 'Tektur Variable', sans-serif;
   --text-font: 'Be Vietnam Pro', sans-serif;
 

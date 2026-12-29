@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { text } from './data';
+import { hasResume, text } from './data';
 
 export type Project = CollectionEntry<'projects'>;
 export type Moment = CollectionEntry<'journey'>;
@@ -23,6 +23,17 @@ export const getPosts = async () => (await getCollection('writing', visible)).so
 
 /** The newest by date, whatever order the list is in. */
 export const newest = <Entry extends Project | Moment | Post>(entries: Entry[]): Entry | undefined => [...entries].sort(newestFirst)[0];
+
+/** The pages in the menu. Writing and Resume appear once they exist. */
+export async function getMenu() {
+  const words = text.menu;
+  return [
+    { icon: 'projects' as const, name: words.projects, href: url('/projects/') },
+    { icon: 'journey' as const, name: words.journey, href: url('/journey/') },
+    ...((await getPosts()).length ? [{ icon: 'writing' as const, name: words.writing, href: url('/writing/') }] : []),
+    ...(hasResume ? [{ icon: 'resume' as const, name: words.resume, href: url('/files/resume.pdf') }] : []),
+  ];
+}
 
 /** Your picture, from data/site.yaml. */
 export const getOwnerPhoto = async () => (await getCollection('site'))[0]?.data.photo;

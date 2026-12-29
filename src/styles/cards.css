@@ -67,7 +67,7 @@
 /* Your photo. With a mouse, the links slide up on hover. On touch screens they always show. */
 .portrait { position: relative; flex: 1; min-height: 200px; overflow: hidden; background: linear-gradient(var(--card), var(--sky)); }
 .portrait > img, .figure { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.figure { fill: var(--hill-mid); stroke: var(--edge); stroke-width: 3; }
+.figure { fill: var(--line); stroke: var(--edge); stroke-width: 3; }
 .tile-links {
   position: absolute;
   inset: auto 0 0;
@@ -131,7 +131,7 @@
 .pinned .button { background: #fff; color: var(--band-ink); }
 .pinned :focus-visible { outline-color: var(--sun); }
 .cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.cover.main { margin-top: var(--gap); }
+.cover.main { margin-top: var(--block); }
 
 /* Photos on a moment's own page */
 .pile { position: relative; }

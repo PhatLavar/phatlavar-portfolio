@@ -105,17 +105,17 @@ export const dataSchemas = {
   text: z.strictObject({
     menu: wordsFor(['projects', 'journey', 'writing', 'resume', 'open', 'night', 'day']),
     home: wordsFor([
-      'projectsButton', 'journeyButton', 'alias', 'aboutMe', 'latestProject', 'latestWriting', 'latestMoment', 'projectsTitle', 'projectsLink', 'storyButton',
-      'factsTitle', 'factsLink', 'writingTitle', 'writingLink',
+      'alias', 'aboutMe', 'latestProject', 'latestWriting', 'latestMoment', 'projectsTitle', 'projectsLink', 'storyButton',
+      'factsTitle', 'factsLink', 'skillsTitle', 'writingTitle', 'writingLink',
     ]).extend({ facts: z.array(z.strictObject({ title: words, text: words })) }),
     projects: wordsFor(['title', 'intro']),
     project: wordsFor(['back', 'role', 'when', 'tags', 'github', 'demo', 'report', 'contents', 'next']),
-    journey: wordsFor(['title', 'intro', 'skillsTitle', 'all']),
+    journey: wordsFor(['title', 'intro', 'all']),
     moment: wordsFor(['back', 'newer', 'older']),
     writing: wordsFor(['title', 'intro', 'back']),
     notFound: wordsFor(['title', 'text', 'button']),
     footer: wordsFor(['title']),
     labels: wordsFor([...projectCategories, ...momentCategories, ...postTypes, 'draft', 'to', 'now']),
-    screenReader: wordsFor(['skip', 'menu', 'filters']),
+    screenReader: wordsFor(['skip', 'menu', 'start', 'filters']),
   }),
 };

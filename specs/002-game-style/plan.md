@@ -16,7 +16,10 @@ visitors should find who the owner is, the best projects and contact links as qu
 | Beside the name | Four tiles: the owner's photo with resume and contact links, then the newest project, post and moment. These replaced the flipping cards |
 | Panels, cards, buttons | Square corners, dark outline, solid offset shadow, one shared gap, pictures flush to the edges. Rounded corners were tried first and dropped |
 | Neon | Night only, in the existing light blue |
-| Scene | Blue game-map hills with a dotted path and a flag. The sun, moon and clouds stay |
+| Scenery | None. Hills, sun, moon, clouds and the Journey path were tried and dropped: the owner wants a layout arranged like a game menu, not game graphics. The icons, the pushpin and the card's tilt stay |
+| Top box | Flat light blue with faint dots |
+| Name box | A start-menu list of pages instead of two buttons |
+| Home order | Name and tiles, At a glance, Works with (moved from Journey), Things I built, Latest writing |
 | Title font | Squared and techy, with Vietnamese letters. Tektur was picked to fit this |
 | Scope | Every page. Only Home gets a new layout |
 | Colours | Unchanged. New parts only reuse colours the site already had |
@@ -28,9 +31,9 @@ Only general ideas were used. No artwork, icons, text or code was copied.
 | Reference | Idea used | Not used |
 |---|---|---|
 | dumbhacks.org | Outlines, solid shadows, squared titles, coloured bands | Its fonts, yellow and black colours, wording |
-| Downloaded template | Icon menu, panels with gaps between them, a scene as the main picture | Its drawings, icons, green and orange colours |
+| Downloaded template | Icon menu, panels with gaps between them | Its drawings, icons, green and orange colours |
 
-The hills, flag and menu icons are drawn for this site in `Sky.astro` and `Icon.astro`.
+The menu icons are drawn for this site in `Icon.astro`.
 
 ## Neon and the constitution
 
@@ -39,7 +42,7 @@ one colour, on edges only. It never sits behind text, pulses or loops.
 
 ## Checks
 
-- Words stay clear of the sun, the moon and the hills at every tested width
+- Home keeps the chosen order
 - Accessibility (WCAG 2.2 AA) in day and night, on phone, tablet and desktop
 - At most 10 KB of JavaScript and 20 KB of CSS per page, compressed
 - Nothing moves with reduced motion

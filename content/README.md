@@ -56,7 +56,7 @@ Until then, a simple drawn figure shows instead.
 
 ## Choose the images on cards
 
-Every card image is one you add. Only the sky (sun, moon and clouds) is drawn by code.
+Every card image is one you add. Only the small icons are drawn by code.
 
 | Card | Image | Words |
 |---|---|---|

@@ -4,7 +4,6 @@
   --page: #f0f8ff; /* Alice blue */
   --card: #ffffff;
   --sky: #bfe3ff;
-  --cloud: #ffffff;
   --sun: #ffd84d;
   --action: #0b5cad; /* buttons and links */
   --on-action: #ffffff;
@@ -13,14 +12,11 @@
   --line: #a9cdea;
   --band: #0b3b70; /* the pinned project and code blocks */
   --band-ink: #0b3b70;
-  /* The game look: outlines, solid shadows and the hills. All reuse colours from above. */
+  /* The game look: outlines and solid shadows. All reuse colours from above. */
   --edge: #0b2540;
   --drop: #0b2540;
   --glow: rgb(140 203 255 / 0); /* night only */
   --outline: 3px solid var(--edge);
-  --hill-far: #a9cdea;
-  --hill-mid: #8ccbff;
-  --hill-near: #0b5cad;
 }
 
 [data-theme='night'] {
@@ -28,7 +24,6 @@
   --page: #0a1b30;
   --card: #122944;
   --sky: #1b3f66;
-  --cloud: #1b3f66;
   --action: #8ccbff;
   --on-action: #0a1b30;
   --ink: #eaf5ff;
@@ -38,16 +33,12 @@
   --edge: #8ccbff;
   --drop: #2f5680;
   --glow: rgb(140 203 255 / 0.3);
-  --hill-far: #2f5680;
-  --hill-mid: #123a66;
-  --hill-near: #0a1b30;
 }
 
-/* Telling the browser these are colours lets it fade them, even inside the sky gradient. */
+/* Telling the browser these are colours lets it fade them, even inside the dot pattern. */
 @property --page { syntax: '<color>'; inherits: true; initial-value: #f0f8ff; }
 @property --card { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 @property --sky { syntax: '<color>'; inherits: true; initial-value: #bfe3ff; }
-@property --cloud { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 @property --action { syntax: '<color>'; inherits: true; initial-value: #0b5cad; }
 @property --on-action { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
 @property --ink { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
@@ -56,19 +47,15 @@
 @property --edge { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
 @property --drop { syntax: '<color>'; inherits: true; initial-value: #0b2540; }
 @property --glow { syntax: '<color>'; inherits: true; initial-value: rgb(140 203 255 / 0); }
-@property --hill-far { syntax: '<color>'; inherits: true; initial-value: #a9cdea; }
-@property --hill-mid { syntax: '<color>'; inherits: true; initial-value: #8ccbff; }
-@property --hill-near { syntax: '<color>'; inherits: true; initial-value: #0b5cad; }
 @property --band { syntax: '<color>'; inherits: true; initial-value: #0b3b70; }
 
 /*
-  Day and night. The sky and surfaces fade slowly, in time with the sun and moon.
+  Day and night. The surfaces fade together.
   Words change quickly in the middle, so they never blend into the background.
 */
 :root {
   --fade: var(--dusk) ease-in-out;
   --swap: calc(var(--dusk) * 0.2) ease-in-out calc(var(--dusk) * 0.38);
-  transition: --page var(--fade), --card var(--fade), --sky var(--fade), --cloud var(--fade), --line var(--fade),
-    --band var(--fade), --edge var(--fade), --drop var(--fade), --glow var(--fade), --hill-far var(--fade),
-    --hill-mid var(--fade), --hill-near var(--fade), --action var(--swap), --on-action var(--swap), --ink var(--swap), --muted var(--swap);
+  transition: --page var(--fade), --card var(--fade), --sky var(--fade), --line var(--fade),
+    --band var(--fade), --edge var(--fade), --drop var(--fade), --glow var(--fade), --action var(--swap), --on-action var(--swap), --ink var(--swap), --muted var(--swap);
 }
